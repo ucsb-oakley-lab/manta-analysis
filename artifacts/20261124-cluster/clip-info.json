@@ -1,0 +1,8 @@
+{
+  "source_video": "/home/local/ADS/oakley/labdata/aquarium/2026Pan/20261124/20261125T045504Z_930fcc08_001.mp4",
+  "source_start_seconds": 921.5,
+  "duration_seconds": 10,
+  "detection_start_seconds_in_clip": 3.282000000000039,
+  "detection_end_seconds_in_clip": 6.881999999999948,
+  "time_basis": "CSV inferred simulator time"
+}
