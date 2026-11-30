@@ -252,7 +252,20 @@ def rebuild_candidate_csv(
     candidate_csv.parent.mkdir(parents=True, exist_ok=True)
     temp_path: Path | None = None
     row_count = 0
-    header: list[str] | None = None
+    header: list[str] = []
+    for input_csv in inputs:
+        with input_csv.open(newline="", encoding="utf-8") as source:
+            current_header = next(csv.reader(source), None)
+        if current_header is None:
+            continue
+        if "classification" not in current_header:
+            raise ValueError(f"{input_csv} must contain a 'classification' column")
+        for column in current_header:
+            if column not in header:
+                header.append(column)
+    if not header:
+        raise ValueError(f"No CSV headers found in classified files in {output_dir}")
+
     try:
         with tempfile.NamedTemporaryFile(
             mode="w",
@@ -264,32 +277,19 @@ def rebuild_candidate_csv(
             delete=False,
         ) as target:
             temp_path = Path(target.name)
-            writer = csv.writer(target, lineterminator="\n")
+            writer = csv.DictWriter(target, fieldnames=header, lineterminator="\n")
+            writer.writeheader()
             for input_csv in inputs:
                 with input_csv.open(newline="", encoding="utf-8") as source:
-                    reader = csv.reader(source)
-                    try:
-                        current_header = next(reader)
-                    except StopIteration:
+                    reader = csv.DictReader(source)
+                    if reader.fieldnames is None:
                         continue
-                    if "classification" not in current_header:
-                        raise ValueError(
-                            f"{input_csv} must contain a 'classification' column"
-                        )
-                    if header is None:
-                        header = current_header
-                        writer.writerow(header)
-                    elif current_header != header:
-                        raise ValueError(f"CSV columns differ in {input_csv}")
-                    classification_index = current_header.index("classification")
                     for row in reader:
-                        if len(row) != len(current_header):
+                        if None in row:
                             raise ValueError(f"Malformed CSV row in {input_csv}")
-                        if row[classification_index] in classifications:
+                        if row["classification"] in classifications:
                             writer.writerow(row)
                             row_count += 1
-        if header is None:
-            raise ValueError(f"No CSV headers found in classified files in {output_dir}")
         os.replace(temp_path, candidate_csv)
         temp_path = None
     finally:

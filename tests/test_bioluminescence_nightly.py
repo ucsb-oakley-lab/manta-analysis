@@ -189,6 +189,41 @@ class NightlyBioluminescenceTests(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 nightly.rebuild_candidate_csv(Path(tmp), Path(tmp) / "candidates.csv")
 
+    def test_candidate_csv_unions_artifact_columns_added_to_newer_nights(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output_dir = Path(tmp) / "nas-output"
+            candidate_csv = Path(tmp) / "repo" / "bioluminescence_candidates.csv"
+            rows = {
+                "20261118": (
+                    ["night", "classification"],
+                    [["20261118", "uncertain"]],
+                ),
+                "20261119": (
+                    ["night", "classification", "artifact_name"],
+                    [["20261119", "bottom_bioluminescence", ""]],
+                ),
+            }
+            for night, (header, night_rows) in rows.items():
+                path = nightly.night_csv_path(output_dir, night, classified=True)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                with path.open("w", newline="", encoding="utf-8") as stream:
+                    writer = csv.writer(stream)
+                    writer.writerow(header)
+                    writer.writerows(night_rows)
+
+            nightly.rebuild_candidate_csv(output_dir, candidate_csv)
+
+            with candidate_csv.open(newline="", encoding="utf-8") as stream:
+                result = list(csv.reader(stream))
+            self.assertEqual(
+                result,
+                [
+                    ["night", "classification", "artifact_name"],
+                    ["20261118", "uncertain", ""],
+                    ["20261119", "bottom_bioluminescence", ""],
+                ],
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

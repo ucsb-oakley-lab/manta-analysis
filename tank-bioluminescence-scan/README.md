@@ -18,3 +18,28 @@ full reflection classifications stay on the NAS.
 
 The notebook refreshes the candidate CSV and provenance files when it
 classifies or reclassifies nights. Keep the NAS mounted while running it.
+
+## Fixed-camera artifacts
+
+`artifacts.py` provides a separate, registry-driven workflow for equipment or
+other stationary features that should not be treated as biological signals.
+Definitions in `artifacts.json` can apply to one or more nights and can
+optionally be restricted to named videos. Generate and inspect a mask before
+applying it:
+
+```bash
+python artifacts.py build-mask temperature_probe_20261128 \
+  --video-root ~/labdata/aquarium/2026Pan \
+  --output-dir ~/labdata/analysis/manta-analysis/tank-bioluminescence-scan/output/artifact_masks
+```
+
+The `apply` command writes a new CSV and leaves its input unchanged. Rows whose
+bounding boxes overlap an approved mask are relabeled `excluded_artifact` and
+record the responsible artifact name and overlap fraction.
+
+The notebook classification cell also checks the registry by night. For each
+registered artifact whose `<artifact-name>_mask.png` exists in the NAS
+`output/artifact_masks/` directory, it applies the mask to that night's
+classified CSV. Nights without available masks are skipped. Masks are not
+reapplied unless the night was reclassified, the artifact columns are absent,
+or a mask is newer than the classified CSV.
