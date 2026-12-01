@@ -188,7 +188,7 @@ def classification_worklist(
 def rebuild_master_csv(
     output_dir: Path, master_csv: Path, *, classified: bool = False
 ) -> int:
-    """Regenerate a combined CSV by streaming dated files in night order."""
+    """Stream dated files in night order, combining classified columns by name."""
     inputs = list_night_csvs(output_dir, classified=classified)
     if not inputs:
         return 0
@@ -197,6 +197,15 @@ def rebuild_master_csv(
     temp_path: Path | None = None
     row_count = 0
     header: list[str] | None = None
+    if classified:
+        columns: dict[str, None] = {}
+        for input_csv in inputs:
+            with input_csv.open(newline="", encoding="utf-8") as source:
+                columns.update(dict.fromkeys(next(csv.reader(source), [])))
+        if not columns:
+            return 0
+        header = list(columns)
+
     try:
         with tempfile.NamedTemporaryFile(
             mode="w",
@@ -209,6 +218,8 @@ def rebuild_master_csv(
         ) as target:
             temp_path = Path(target.name)
             writer = csv.writer(target)
+            if header is not None:
+                writer.writerow(header)
             for input_csv in inputs:
                 with input_csv.open(newline="", encoding="utf-8") as source:
                     reader = csv.reader(source)
@@ -219,12 +230,28 @@ def rebuild_master_csv(
                     if header is None:
                         header = current_header
                         writer.writerow(header)
-                    elif current_header != header:
+                    elif not classified and current_header != header:
                         raise ValueError(f"CSV columns differ in {input_csv}")
+                    column_indexes = {
+                        name: index for index, name in enumerate(current_header)
+                    }
+                    if classified and (
+                        len(column_indexes) != len(current_header)
+                        or not column_indexes.keys() <= set(header)
+                    ):
+                        raise ValueError(f"CSV columns differ in {input_csv}")
+                    align_columns = current_header != header
+                    output_indexes = [column_indexes.get(name) for name in header]
                     for row in reader:
-                        if len(row) != len(header):
+                        if len(row) != len(current_header):
                             raise ValueError(f"Malformed CSV row in {input_csv}")
-                        writer.writerow(row)
+                        if align_columns:
+                            writer.writerow(
+                                row[index] if index is not None else ""
+                                for index in output_indexes
+                            )
+                        else:
+                            writer.writerow(row)
                         row_count += 1
         if header is None:
             temp_path.unlink(missing_ok=True)

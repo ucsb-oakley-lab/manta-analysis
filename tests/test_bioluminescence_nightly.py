@@ -189,6 +189,37 @@ class NightlyBioluminescenceTests(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 nightly.rebuild_candidate_csv(Path(tmp), Path(tmp) / "candidates.csv")
 
+    def test_classified_master_preserves_artifact_columns_and_exclusions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output_dir = Path(tmp)
+            master = output_dir / "bioluminescence_hits_classified.csv"
+            for night, contents in (
+                ("20261127", "night,classification\n20261127,uncertain\n"),
+                (
+                    "20261128",
+                    "classification,night,artifact_name,artifact_overlap_fraction\n"
+                    "excluded_artifact,20261128,probe,0.5\n",
+                ),
+                ("20261129", "night,classification\n20261129,uncertain\n"),
+            ):
+                nightly.night_csv_path(output_dir, night, classified=True).write_text(
+                    contents, encoding="utf-8"
+                )
+
+            self.assertEqual(
+                nightly.rebuild_master_csv(output_dir, master, classified=True), 3
+            )
+            with master.open(newline="", encoding="utf-8") as stream:
+                self.assertEqual(
+                    list(csv.reader(stream)),
+                    [
+                        ["night", "classification", "artifact_name", "artifact_overlap_fraction"],
+                        ["20261127", "uncertain", "", ""],
+                        ["20261128", "excluded_artifact", "probe", "0.5"],
+                        ["20261129", "uncertain", "", ""],
+                    ],
+                )
+
     def test_candidate_csv_unions_artifact_columns_added_to_newer_nights(self):
         with tempfile.TemporaryDirectory() as tmp:
             output_dir = Path(tmp) / "nas-output"
