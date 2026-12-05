@@ -37,5 +37,38 @@
     ],
     "guide_width": 9,
     "dilation_pixels": 12
+    },
+  "pvc_pipe_20261204": {
+    "nights": [
+      "20261204"
+    ],
+    "reference_video": "20261204/20261205T102506Z_8f0945e6_001.mp4",
+    "reference_time_sec": 294.0,
+    "roi": [
+      0,
+      0,
+      200,
+      420
+    ],
+    "threshold": 90,
+    "seed_points": [
+      [47, 10],
+      [51, 50],
+      [56, 100],
+      [60, 150],
+      [63, 200]
+    ],
+    "seed_radius": 12,
+    "guide_points": [
+      [47, 0],
+      [51, 50],
+      [58, 100],
+      [60, 150],
+      [63, 200],
+      [71, 225],
+      [76, 265]
+    ],
+    "guide_width": 15,
+    "dilation_pixels": 12
   }
 }
