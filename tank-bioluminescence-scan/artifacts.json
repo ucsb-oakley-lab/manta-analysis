@@ -39,8 +39,14 @@
     "dilation_pixels": 12
     },
   "pvc_pipe_20261204": {
+    "note": "PVC pipe outside the aquarium, visible at the left edge of the frame; likely lit by stray IR light. Recurs nightly from 20261204.",
     "nights": [
-      "20261204"
+      "20261204",
+      "20261205",
+      "20261206",
+      "20261207",
+      "20261208",
+      "20261210"
     ],
     "reference_video": "20261204/20261205T102506Z_8f0945e6_001.mp4",
     "reference_time_sec": 294.0,
