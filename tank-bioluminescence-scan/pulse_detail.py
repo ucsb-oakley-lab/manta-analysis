@@ -48,7 +48,7 @@ import pandas as pd
 # Bump METHOD_VERSION when only the pulse measurements change: they are
 # recomputed from the saved traces without reading video.
 TRACE_VERSION = 1
-METHOD_VERSION = 3
+METHOD_VERSION = 4
 CANDIDATE_CLASSES = ("bottom_bioluminescence", "uncertain")
 TRACK_KEY = ["video", "spatial_track_x", "spatial_track_y"]
 
@@ -466,9 +466,16 @@ def _runs(mask: np.ndarray, max_gap: int = 2) -> list[tuple[int, int]]:
 
 
 def summarize_trace(trace: pd.DataFrame, fps: float, clipped: bool) -> dict[str, Any]:
-    """Pulse measurements from one trace (method version ``METHOD_VERSION``)."""
+    """Pulse measurements from one trace (method version ``METHOD_VERSION``).
+
+    ``truncated`` describes the measured (brightest) pulse only: it is True when
+    that pulse is still above its own background at an edge of the window, which
+    includes an edge cut short by the start or end of the video (``clipped``).
+    A spot that is bright for the whole window, or another pulse at the edge,
+    does not make it True.
+    """
     result: dict[str, Any] = {name: np.nan for name in SUMMARY_FIELDS}
-    result.update(status="measured", hotspot_id="", truncated=bool(clipped), method_version=METHOD_VERSION)
+    result.update(status="measured", hotspot_id="", truncated=False, method_version=METHOD_VERSION)
     if trace.empty:
         result["status"] = "read_error"
         return result
@@ -498,8 +505,6 @@ def summarize_trace(trace: pd.DataFrame, fps: float, clipped: bool) -> dict[str,
         saturated_sec=round(float((values >= SATURATED_LEVEL).sum()) / fps, 3),
         bg_change=round(float(np.nanmax(ring) - np.nanmedian(ring)), 1) if np.isfinite(ring).any() else np.nan,
     )
-    if smooth[0] >= BRIGHT_LEVEL or smooth[-1] >= BRIGHT_LEVEL:
-        result["truncated"] = True  # still lit at a window edge: the glow is longer than the window
     if lift < max(20.0, 3.0 * noise):
         result["count"] = 0
         return result
@@ -527,7 +532,7 @@ def summarize_trace(trace: pd.DataFrame, fps: float, clipped: bool) -> dict[str,
         result["fall_sec"] = round((end - above_high[-1]) / fps, 3)
     result["active_sec"] = round((end - start + 1) / fps, 3)
     if start == 0 or end == len(smooth) - 1:
-        result["truncated"] = True
+        result["truncated"] = True  # the measured pulse runs past the window
     return result
 
 

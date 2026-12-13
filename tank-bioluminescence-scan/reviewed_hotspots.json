@@ -1,1 +1,12 @@
-{}
+{
+  "reviewed_20261115_hotspot1": {
+    "nights": ["20261115"],
+    "roi": [1194, 990, 1313, 1080],
+    "note": "Checked by eye in the original video: real. Long bioluminescent pulses in the sand at the bottom edge, like the 'warmup' glows seen in the wild. Flagged only because the pulses are long."
+  },
+  "reviewed_20261118_hotspot1": {
+    "nights": ["20261118"],
+    "roi": [1228, 1008, 1303, 1080],
+    "note": "Checked by eye in the original video (e.g. 2026/11/19 03:39:30): real. Long bioluminescent pulses in the sand at the bottom edge, like the 'warmup' glows seen in the wild. Flagged only because the pulses are long."
+  }
+}

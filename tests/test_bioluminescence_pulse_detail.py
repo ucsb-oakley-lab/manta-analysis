@@ -75,11 +75,38 @@ class SummarizeTraceTests(unittest.TestCase):
         self.assertFalse(summary["truncated"])
         self.assertGreater(summary["lift"], 140)
 
-    def test_glow_lit_across_the_whole_window_is_truncated(self):
+    def test_glow_lit_across_the_whole_window_has_no_pulse(self):
         summary = pulse_detail.summarize_trace(make_trace(np.full(301, 255.0), peak_index=150), 30.0, False)
 
-        self.assertTrue(summary["truncated"])
         self.assertEqual(summary["count"], 0)
+        self.assertFalse(summary["truncated"])
+
+    def test_short_spike_on_a_bright_spot_is_not_truncated(self):
+        rng = np.random.default_rng(1)
+        values = 195 + rng.normal(0, 3, 301)  # spot already bright for the whole window
+        values[150:154] = 255
+        summary = pulse_detail.summarize_trace(make_trace(values, peak_index=150), 30.0, False)
+
+        self.assertEqual(summary["count"], 1)
+        self.assertLess(summary["fwhm_sec"], 0.3)
+        self.assertFalse(summary["truncated"])
+
+    def test_other_pulse_at_the_edge_does_not_truncate_the_measured_pulse(self):
+        values = np.full(301, 90.0)
+        values[150:180] = 255  # measured pulse, 1 s
+        values[280:] = 230  # a dimmer, second pulse still lit at the end of the window
+        summary = pulse_detail.summarize_trace(make_trace(values, peak_index=150), 30.0, False)
+
+        self.assertEqual(summary["count"], 2)
+        self.assertAlmostEqual(summary["fwhm_sec"], 1.0, delta=0.1)
+        self.assertFalse(summary["truncated"])
+
+    def test_window_cut_by_the_video_start_truncates_a_pulse_at_that_edge(self):
+        values = np.full(200, 90.0)
+        values[:40] = 255  # pulse already lit in the first frame of the video
+        summary = pulse_detail.summarize_trace(make_trace(values, peak_index=10), 30.0, True)
+
+        self.assertTrue(summary["truncated"])
 
     def test_background_comes_from_the_darker_side(self):
         values = np.full(301, 90.0)

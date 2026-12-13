@@ -66,7 +66,10 @@ last run; the first run backfills all nights.
    Summary measurements are added to the classified and candidate CSVs as
    `pulse_*` columns: background before and after, peak, lift, saturated
    seconds, full width at half maximum, rise and fall times, number of
-   separate pulses, and `pulse_truncated` when the glow runs past the window.
+   separate pulses, and `pulse_truncated` when the measured (brightest) pulse
+   is still above the spot's own background at an edge of the window, so its
+   real duration is longer than measured. A spot that is bright for the whole
+   window, or a second pulse at the edge, does not count.
 
 Outputs on the NAS, in `output/pulse_detail/`:
 
@@ -88,3 +91,22 @@ python pulse_detail.py --dry-run                   # list flagged spots, read no
 python pulse_detail.py --nights 20261211           # detail one night
 python pulse_detail.py --nights 20261115 --redo    # re-run a night that is up to date
 ```
+
+## Pulses on the sand versus in the water
+
+The camera looks down on the sand, so the sand surface is the bright band at the
+bottom of the tank, rising to the right where the sand is mounded. The sand is
+rearranged between nights, so `sand_line.py` traces the surface again for every
+night from a lit frame near the start of the night's video. The classify cell
+runs it for nights without a line. Outputs, in `output/sand_line/`:
+
+- `<night>_sand_line.csv`: the line as `x, y` points every 10 px.
+- `<night>_sand_line.jpg`: the traced frame with the line drawn (green) and the
+  near-surface band (orange), to check by eye.
+
+`add_sand_zone` gives each pulse its height above that night's line and a zone:
+`sand` (below the line), `near_surface` (up to 40 px above) or `water`. Without
+3D data, a pulse low in the water near the front glass can appear over the sand
+behind it, so the sand count is an upper estimate. To trace a night again, add
+it to `sand_redo_nights` in the classify cell or run
+`python sand_line.py --nights <night> --redo`.
