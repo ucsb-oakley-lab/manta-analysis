@@ -13,16 +13,18 @@ applied.  It works one night at a time:
    that has been checked and is not an artifact can be listed in
    ``reviewed_hotspots.json`` so it is measured on the next run.
 
-2. **Pulse traces.**  For every candidate track (the classifier's
-   ``video``/``spatial_track_x``/``spatial_track_y`` grouping) outside an
+2. **Pulse traces.**  Candidate rows are merged into events (detections of
+   one flash: same video, close in time and space; see
+   ``classify_bioluminescence.assign_events``).  For every event outside an
    unreviewed hotspot, the video is read at full frame rate for a window around
-   the track's brightest sample.  Per-frame brightness of the blob's box and of
-   the surrounding ring is saved as a trace, so pulse measurements can be
+   the event's brightest sample.  Per-frame brightness of a box covering the
+   event's detections near the peak, and of the surrounding ring, is saved as a
+   trace, so pulse measurements can be
    recomputed later without reopening the video.  Summary measurements are
    joined onto the night's classified CSV as ``pulse_*`` columns.
 
-Traces and summaries are cached per night under ``<output>/pulse_detail``.  A
-track is only read from video again when its peak sample, box or the method
+Traces and summaries are cached per night under ``<output>/pulse_detail``.  An
+event is only read from video again when its peak sample, box or the method
 version changes.
 """
 
@@ -43,14 +45,19 @@ import cv2
 import numpy as np
 import pandas as pd
 
+from classify_bioluminescence import EVENT_MAX_BOX_GAP_PX, assign_events
+
 
 # Bump TRACE_VERSION when the window or box changes (videos are read again).
 # Bump METHOD_VERSION when only the pulse measurements change: they are
 # recomputed from the saved traces without reading video.
-TRACE_VERSION = 1
-METHOD_VERSION = 4
+TRACE_VERSION = 2  # 2: one trace per event, box covers the event
+# Bump WINDOW_VERSION when the way events are cut into windows changes: nights
+# run again, but a window whose peak and box are unchanged keeps its saved trace.
+WINDOW_VERSION = 2  # 2: a window's box covers only detections next to its peak
+METHOD_VERSION = 5  # 5: pulse_kind (pulse / steady_glow / no_pulse)
 CANDIDATE_CLASSES = ("bottom_bioluminescence", "uncertain")
-TRACK_KEY = ["video", "spatial_track_x", "spatial_track_y"]
+TRACK_KEY = ["track_id"]
 
 HOTSPOT_CELL_PX = 24
 HOTSPOT_MIN_LIT_SEC = 120.0
@@ -64,6 +71,7 @@ BOX_PAD_PX = 8
 RING_PAD_PX = 32
 BRIGHT_LEVEL = 150
 SATURATED_LEVEL = 250
+STEADY_GLOW_LEVEL = 200
 SEQUENTIAL_READ_LIMIT_SEC = 3.0
 
 SUMMARY_FIELDS = [
@@ -81,6 +89,7 @@ SUMMARY_FIELDS = [
     "fall_sec",
     "active_sec",
     "count",
+    "kind",
     "truncated",
     "bg_change",
     "method_version",
@@ -113,10 +122,6 @@ def resolve_video_path(value: str, nas_root: Path | None) -> Path | None:
             if candidate.is_file():
                 return candidate
     return None
-
-
-def track_id(video: str, track_x: int, track_y: int) -> str:
-    return f"{Path(str(video)).stem}_{int(track_x)}_{int(track_y)}"
 
 
 def atomic_write_csv(data: pd.DataFrame, output: Path, **kwargs: Any) -> None:
@@ -345,39 +350,60 @@ def write_hotspot_thumbnail(hotspot: pd.Series, video: Path, output: Path) -> bo
 # ---------------------------------------------------------------------------
 
 
-def candidate_tracks(candidates: pd.DataFrame) -> pd.DataFrame:
-    """One row per track: its brightest sample and the box to measure."""
+def candidate_tracks(candidates: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
+    """One row per trace window to measure, and each candidate row's window.
+
+    An event is measured in the window around its brightest sample.  An event
+    that lasts longer than the window, or wanders away from its peak, gets more
+    windows: a window covers the rows within the time window whose boxes are
+    within ``EVENT_MAX_BOX_GAP_PX`` of the peak's box, and the brightest row not
+    yet covered starts the next one, until every row is covered.  The
+    first window's ``track_id`` is the ``event_id``; later ones add ``_w2``,
+    ``_w3``...  The box covers every detection the window covers, so a blob that
+    grows or drifts during the flash stays inside it.
+    """
+    columns = ["video", "event_id", "track_id", "track_rows", "peak_index", "peak_frame",
+               "peak_time_sec", "peak_x", "peak_y", "box_x0", "box_y0", "box_x1", "box_y1"]
+    row_track = pd.Series(np.nan, index=candidates.index, dtype=object)
     if candidates.empty:
-        return pd.DataFrame(
-            columns=[*TRACK_KEY, "track_id", "track_rows", "peak_index", "peak_frame",
-                     "peak_time_sec", "peak_x", "peak_y", "box_x0", "box_y0", "box_x1", "box_y1"]
-        )
+        return pd.DataFrame(columns=columns), row_track
     ordered = candidates.sort_values(["mean_intensity", "area", "frame"], ascending=[False, False, True])
-    peaks = ordered.drop_duplicates(TRACK_KEY, keep="first")
-    sizes = candidates.groupby(TRACK_KEY, dropna=False).size().rename("track_rows")
-    tracks = peaks.join(sizes, on=TRACK_KEY)
-    result = pd.DataFrame(
-        {
-            "video": tracks["video"].astype(str).to_numpy(),
-            "spatial_track_x": tracks["spatial_track_x"].astype(int).to_numpy(),
-            "spatial_track_y": tracks["spatial_track_y"].astype(int).to_numpy(),
-            "track_rows": tracks["track_rows"].astype(int).to_numpy(),
-            "peak_index": tracks.index.to_numpy(),
-            "peak_frame": tracks["frame"].astype(int).to_numpy(),
-            "peak_time_sec": tracks["time_sec"].astype(float).to_numpy(),
-            "peak_x": tracks["x"].astype(float).round().astype(int).to_numpy(),
-            "peak_y": tracks["y"].astype(float).round().astype(int).to_numpy(),
-            "box_x0": (tracks["bbox_x"].astype(float).floordiv(1) - BOX_PAD_PX).astype(int).to_numpy(),
-            "box_y0": (tracks["bbox_y"].astype(float).floordiv(1) - BOX_PAD_PX).astype(int).to_numpy(),
-            "box_x1": (tracks["bbox_x"] + tracks["bbox_width"] + BOX_PAD_PX).astype(float).round().astype(int).to_numpy(),
-            "box_y1": (tracks["bbox_y"] + tracks["bbox_height"] + BOX_PAD_PX).astype(float).round().astype(int).to_numpy(),
-        }
-    )
-    result["track_id"] = [
-        track_id(video, tx, ty)
-        for video, tx, ty in zip(result["video"], result["spatial_track_x"], result["spatial_track_y"])
-    ]
-    return result.sort_values(["video", "peak_frame"]).reset_index(drop=True)
+    records = []
+    for event, group in ordered.groupby("event_id", sort=False):
+        remaining = group
+        window = 0
+        while len(remaining):
+            window += 1
+            peak = remaining.iloc[0]
+            offset = remaining["time_sec"] - peak["time_sec"]
+            # Only detections next to the peak's box share its window and box: a long
+            # event can wander, and one large box would always hold a bright pixel.
+            gap_x = np.maximum(0.0, np.maximum(remaining["bbox_x"], peak["bbox_x"])
+                               - np.minimum(remaining["bbox_x"] + remaining["bbox_width"], peak["bbox_x"] + peak["bbox_width"]))
+            gap_y = np.maximum(0.0, np.maximum(remaining["bbox_y"], peak["bbox_y"])
+                               - np.minimum(remaining["bbox_y"] + remaining["bbox_height"], peak["bbox_y"] + peak["bbox_height"]))
+            near = remaining[(offset >= -WINDOW_PRE_SEC) & (offset <= WINDOW_POST_SEC)
+                             & (np.maximum(gap_x, gap_y) <= EVENT_MAX_BOX_GAP_PX)]
+            remaining = remaining.drop(index=near.index)
+            name = str(event) if window == 1 else f"{event}_w{window}"
+            row_track.loc[near.index] = name
+            records.append({
+                "video": str(peak["video"]),
+                "event_id": str(event),
+                "track_id": name,
+                "track_rows": len(near),
+                "peak_index": near.index[0],
+                "peak_frame": int(peak["frame"]),
+                "peak_time_sec": float(peak["time_sec"]),
+                "peak_x": int(round(float(peak["x"]))),
+                "peak_y": int(round(float(peak["y"]))),
+                "box_x0": int(np.floor(near["bbox_x"].astype(float).min())) - BOX_PAD_PX,
+                "box_y0": int(np.floor(near["bbox_y"].astype(float).min())) - BOX_PAD_PX,
+                "box_x1": int(round(float((near["bbox_x"] + near["bbox_width"]).max()))) + BOX_PAD_PX,
+                "box_y1": int(round(float((near["bbox_y"] + near["bbox_height"]).max()))) + BOX_PAD_PX,
+            })
+    tracks = pd.DataFrame.from_records(records, columns=columns)
+    return tracks.sort_values(["video", "peak_frame"]).reset_index(drop=True), row_track
 
 
 def _measure_frame(gray: np.ndarray, box: tuple[int, int, int, int]) -> tuple[float, float, int, float]:
@@ -507,7 +533,11 @@ def summarize_trace(trace: pd.DataFrame, fps: float, clipped: bool) -> dict[str,
     )
     if lift < max(20.0, 3.0 * noise):
         result["count"] = 0
+        # Lit for the whole window, not a flash: the box is bright before and after the peak.
+        steady = len(pre) and len(post) and min(np.median(pre), np.median(post)) >= STEADY_GLOW_LEVEL
+        result["kind"] = "steady_glow" if steady else "no_pulse"
         return result
+    result["kind"] = "pulse"
 
     half = baseline + 0.5 * lift
     runs = [(start, end) for start, end in _runs(smooth >= half) if end - start + 1 >= 3]
@@ -560,7 +590,7 @@ class NightReport:
         if self.status == "up_to_date":
             return f"{self.night}: pulse detail up to date"
         lines = [
-            f"{self.night}: {self.tracks} candidate tracks; measured {self.measured}, reused {self.cached}, "
+            f"{self.night}: {self.tracks} candidate events; measured {self.measured}, reused {self.cached}, "
             f"skipped in flagged spots {self.skipped_hotspot}, video missing {self.missing_video} "
             f"({self.seconds:.0f} s)"
         ]
@@ -595,6 +625,7 @@ def _state(classified_csv: Path, digest: str) -> dict[str, Any]:
     return {
         "method_version": METHOD_VERSION,
         "trace_version": TRACE_VERSION,
+        "window_version": WINDOW_VERSION,
         "hotspot_cell_px": HOTSPOT_CELL_PX,
         "hotspot_min_lit_sec": HOTSPOT_MIN_LIT_SEC,
         "classified_mtime_ns": stat.st_mtime_ns,
@@ -641,9 +672,12 @@ def detail_night(
     # Every pulse_* column belongs to this step; drop old ones so renamed fields do not linger.
     data = data.drop(columns=[column for column in data.columns if str(column).startswith("pulse_")])
     candidate_mask = data["classification"].isin(CANDIDATE_CLASSES)
+    # Regroup events here: artifact masks applied after classification can remove rows.
+    data = assign_events(data, candidate_mask)
     candidates = data[candidate_mask]
     hotspots, membership = find_hotspots(candidates, night, reviewed)
-    tracks = candidate_tracks(candidates)
+    tracks, row_track = candidate_tracks(candidates)
+    data["pulse_window_id"] = row_track.reindex(data.index)
     tracks["hotspot_id"] = membership.reindex(tracks["peak_index"]).fillna("").to_numpy()
     unreviewed = set(hotspots.loc[hotspots["reviewed_as"].eq(""), "hotspot_id"]) if len(hotspots) else set()
     tracks["skip"] = tracks["hotspot_id"].isin(unreviewed)
@@ -699,7 +733,7 @@ def detail_night(
                 new_traces.append(trace)
                 report.measured += 1
                 if progress and report.measured % 25 == 0:
-                    progress(f"{night}: measured {report.measured} of {len(to_measure)} tracks")
+                    progress(f"{night}: measured {report.measured} of {len(to_measure)} events")
         finally:
             reader.close()
     for _, track in tracks[tracks["skip"]].iterrows():
@@ -708,7 +742,7 @@ def detail_night(
 
     summary = pd.DataFrame(summaries, columns=[*reuse_columns, "trace_version", "fps", "window_clipped", *SUMMARY_FIELDS])
     summary["method_version"] = METHOD_VERSION
-    summary = tracks[[*TRACK_KEY, "track_id", "track_rows", "peak_time_sec", "hotspot_id"]].merge(
+    summary = tracks[["video", "event_id", "track_id", "track_rows", "peak_time_sec", "hotspot_id"]].merge(
         summary.drop(columns=["hotspot_id"]), on="track_id", how="left"
     )
     summary["hotspot_id"] = summary["hotspot_id"].fillna("")
@@ -717,15 +751,12 @@ def detail_night(
     traces = traces[traces["track_id"].isin(kept_ids)] if not traces.empty else pd.DataFrame(columns=TRACE_FIELDS)
 
     joined = summary[[*TRACK_KEY, *SUMMARY_FIELDS]].rename(columns=dict(zip(SUMMARY_FIELDS, PULSE_COLUMNS)))
-    key_types = {"video": str, "spatial_track_x": "Int64", "spatial_track_y": "Int64"}
-    left = data.astype({key: key_types[key] for key in TRACK_KEY}, errors="ignore")
-    merged = left.merge(joined.astype(key_types), on=TRACK_KEY, how="left")
+    left = data.assign(track_id=data["pulse_window_id"].fillna("").astype(str))
+    merged = left.merge(joined.astype({"track_id": str}), on=TRACK_KEY, how="left").drop(columns=["track_id"])
     merged[PULSE_COLUMNS] = merged[PULSE_COLUMNS].astype(object).where(
         pd.Series(candidate_mask.to_numpy(), index=merged.index), axis=0
     )
     merged.index = data.index
-    for key in TRACK_KEY:
-        merged[key] = data[key]
 
     atomic_write_csv(summary, paths["summary"])
     atomic_write_csv(traces, paths["traces"], compression="gzip")

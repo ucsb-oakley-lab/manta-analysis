@@ -1,0 +1,251 @@
+"""Send the morning report for one night by Slack (or email).
+
+Run by daily_run.sh after the notebook. The report lists the night's spots
+flagged as possible new artifacts, with thumbnails and ready-to-paste entries.
+If no spot is flagged, it sends the blob-over-time plot for the night instead.
+If the notebook run failed, it sends the end of the run log.
+
+Delivery settings are read from the environment, normally from
+~/.config/manta-analysis/report.env (kept out of Git):
+
+    SLACK_BOT_TOKEN=xoxb-...   bot token with chat:write, files:write, im:write
+    SLACK_CHANNEL=U0123ABCD    your Slack member ID (for a DM) or a channel ID
+
+or, for email instead:
+
+    SMTP_HOST, SMTP_PORT (default 465), SMTP_USER, SMTP_PASSWORD, REPORT_EMAIL
+
+Try it without sending anything:
+
+    python daily_report.py --night 20261212 --dry-run /tmp/report
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import mimetypes
+import os
+import smtplib
+import sys
+import urllib.parse
+import urllib.request
+from dataclasses import dataclass, field
+from datetime import date, timedelta
+from email.message import EmailMessage
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import pandas as pd  # noqa: E402
+
+ANALYSIS_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(ANALYSIS_DIR))
+from blob_timeline import plot_blob_timeline  # noqa: E402
+from nightly_bioluminescence import default_nas_output_dir, nas_mountpoint  # noqa: E402
+from pulse_detail import suggested_artifact_entry  # noqa: E402
+
+VIDEO_SUFFIXES = {".mp4", ".avi", ".mov", ".mkv", ".mts", ".wmv", ".m4v", ".ts"}
+CANDIDATE_CLASSES = ("bottom_bioluminescence", "uncertain")
+
+
+@dataclass
+class Report:
+    title: str
+    lines: list[str] = field(default_factory=list)
+    attachments: list[Path] = field(default_factory=list)
+
+    @property
+    def text(self) -> str:
+        return "\n".join([f"*{self.title}*", *self.lines])
+
+
+def open_hotspots(pulse_dir: Path) -> pd.DataFrame:
+    frames = [
+        pd.read_csv(path, dtype=str).fillna("")
+        for path in sorted(pulse_dir.glob("*_hotspots.csv"))
+    ]
+    spots = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame(columns=["night", "reviewed_as"])
+    return spots[spots["reviewed_as"].eq("")]
+
+
+def entry_json(name: str, entry: dict) -> str:
+    """A one-entry JSON object with one field per line, ready to paste."""
+    fields = ",\n".join(f"    {json.dumps(key)}: {json.dumps(value)}" for key, value in entry.items())
+    return f"{json.dumps(name)}: {{\n{fields}\n}}"
+
+
+def hotspot_lines(spot: pd.Series) -> list[str]:
+    reviewed = entry_json(f"reviewed_{spot['hotspot_id']}", {
+        "nights": [spot["night"]],
+        "roi": [int(spot["x0"]), int(spot["y0"]), int(spot["x1"]), int(spot["y1"])],
+        "note": "Checked by eye: not an artifact because ...",
+    })
+    artifact = entry_json(f"new_artifact_{spot['night']}", suggested_artifact_entry(spot))
+    return [
+        f"• *{spot['hotspot_id']}*: x {spot['x0']}-{spot['x1']}, y {spot['y0']}-{spot['y1']}, "
+        f"lit {spot['lit_sec']} s in {spot['videos']} video(s), "
+        f"{spot['first_time'][:19]} to {spot['last_time'][:19]}; "
+        f"{spot['candidate_rows']} candidate rows not measured",
+        "If it is an artifact, add to `artifacts.json`:",
+        f"```{artifact}```",
+        "If it is not, add to `reviewed_hotspots.json`:",
+        f"```{reviewed}```",
+    ]
+
+
+def night_counts(output_dir: Path, night: str) -> str:
+    classified = output_dir / f"{night}_hits_classified.csv"
+    if not classified.exists():
+        return "No classified detections file for this night."
+    counts = pd.read_csv(classified, usecols=["classification"])["classification"].value_counts()
+    candidates = sum(int(counts.get(name, 0)) for name in CANDIDATE_CLASSES)
+    parts = ", ".join(f"{name} {int(counts.get(name, 0))}" for name in CANDIDATE_CLASSES)
+    return f"{candidates} candidate detections ({parts}) out of {int(counts.sum())} classified."
+
+
+def build_report(night: str, run_status: int | None, log_path: Path | None, work_dir: Path) -> Report:
+    pretty = f"{night[:4]}-{night[4:6]}-{night[6:]}"
+    if run_status not in (None, 0):
+        report = Report(f":x: Bioluminescence scan for the night of {pretty} failed (exit {run_status})")
+        if log_path and log_path.exists():
+            tail = log_path.read_text(errors="replace").splitlines()[-30:]
+            report.lines += [f"End of `{log_path}`:", "```" + "\n".join(tail) + "```"]
+        return report
+
+    output_dir = default_nas_output_dir()
+    night_dir = nas_mountpoint() / "aquarium" / "2026Pan" / night
+    if not night_dir.is_dir():
+        return Report(f":grey_question: No video folder for the night of {pretty}", [f"Expected `{night_dir}`."])
+    videos = sum(1 for p in night_dir.iterdir() if p.suffix.lower() in VIDEO_SUFFIXES)
+
+    spots = open_hotspots(output_dir / "pulse_detail")
+    tonight = spots[spots["night"].eq(night)]
+    older = spots[~spots["night"].eq(night)]
+    summary = f"{videos} videos. {night_counts(output_dir, night)}"
+
+    if len(tonight):
+        report = Report(
+            f":warning: Night of {pretty}: {len(tonight)} spot(s) to check as possible new artifacts",
+            [summary, ""],
+        )
+        for _, spot in tonight.iterrows():
+            report.lines += hotspot_lines(spot)
+            thumbnail = output_dir / "pulse_detail" / f"{spot['hotspot_id']}.jpg"
+            if thumbnail.is_file():
+                report.attachments.append(thumbnail)
+        report.lines.append("After editing either file, rerun the notebook's classify cell.")
+    else:
+        report = Report(f":white_check_mark: Night of {pretty}: no new artifacts flagged", [summary])
+        candidates = pd.read_csv(ANALYSIS_DIR / "results" / "bioluminescence_candidates.csv", dtype={"night": str})
+        settings = pd.read_csv(output_dir / "simulator_log.csv").iloc[0]
+        fig = plot_blob_timeline(candidates, [night], settings)
+        if fig is None:
+            report.lines.append("No timestamped candidate detections to plot.")
+        else:
+            plot_path = work_dir / f"{night}_blob_timeline.png"
+            fig.savefig(plot_path, dpi=110, bbox_inches="tight")
+            report.attachments.append(plot_path)
+    if len(older):
+        report.lines.append(
+            f"Still unreviewed from earlier nights: {', '.join(older['hotspot_id'])} (see the notebook's review cell)."
+        )
+    return report
+
+
+def slack_call(token: str, method: str, **fields) -> dict:
+    request = urllib.request.Request(
+        f"https://slack.com/api/{method}",
+        data=json.dumps(fields).encode(),
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=utf-8"},
+    )
+    with urllib.request.urlopen(request, timeout=60) as response:
+        reply = json.load(response)
+    if not reply.get("ok"):
+        raise RuntimeError(f"Slack {method} failed: {reply.get('error')} {reply.get('response_metadata', '')}")
+    return reply
+
+
+def slack_form_call(token: str, method: str, **fields) -> dict:
+    request = urllib.request.Request(
+        f"https://slack.com/api/{method}",
+        data=urllib.parse.urlencode(fields).encode(),
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    with urllib.request.urlopen(request, timeout=60) as response:
+        reply = json.load(response)
+    if not reply.get("ok"):
+        raise RuntimeError(f"Slack {method} failed: {reply.get('error')}")
+    return reply
+
+
+def send_slack(report: Report, token: str, channel: str) -> None:
+    if channel.startswith(("U", "W")):  # a member ID: send as a direct message from the bot
+        channel = slack_call(token, "conversations.open", users=channel)["channel"]["id"]
+    if not report.attachments:
+        slack_call(token, "chat.postMessage", channel=channel, text=report.text, unfurl_links=False)
+        return
+    uploaded = []
+    for path in report.attachments:
+        data = path.read_bytes()
+        target = slack_form_call(token, "files.getUploadURLExternal", filename=path.name, length=len(data))
+        upload = urllib.request.Request(target["upload_url"], data=data, method="POST")
+        with urllib.request.urlopen(upload, timeout=120):
+            pass
+        uploaded.append({"id": target["file_id"], "title": path.name})
+    slack_call(token, "files.completeUploadExternal", files=uploaded, channel_id=channel,
+               initial_comment=report.text)
+
+
+def send_email(report: Report) -> None:
+    message = EmailMessage()
+    message["Subject"] = report.title.split(":", 2)[-1].strip()
+    message["From"] = os.environ["SMTP_USER"]
+    message["To"] = os.environ["REPORT_EMAIL"]
+    message.set_content("\n".join(report.lines).replace("```", "\n"))
+    for path in report.attachments:
+        maintype, subtype = (mimetypes.guess_type(path.name)[0] or "application/octet-stream").split("/")
+        message.add_attachment(path.read_bytes(), maintype=maintype, subtype=subtype, filename=path.name)
+    with smtplib.SMTP_SSL(os.environ["SMTP_HOST"], int(os.environ.get("SMTP_PORT", 465)), timeout=60) as smtp:
+        smtp.login(os.environ["SMTP_USER"], os.environ["SMTP_PASSWORD"])
+        smtp.send_message(message)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--night", default=(date.today() - timedelta(days=1)).strftime("%Y%m%d"),
+                        help="night folder name, YYYYMMDD (default: yesterday)")
+    parser.add_argument("--run-status", type=int, help="exit status of the notebook run")
+    parser.add_argument("--log", type=Path, help="notebook run log, quoted if the run failed")
+    parser.add_argument("--work-dir", type=Path, default=Path("/tmp"), help="where to write the plot")
+    parser.add_argument("--dry-run", type=Path, metavar="DIR",
+                        help="write the message and attachments to DIR instead of sending")
+    args = parser.parse_args()
+
+    work_dir = args.dry_run or args.work_dir
+    work_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        report = build_report(args.night, args.run_status, args.log, work_dir)
+    except Exception as error:  # still tell the user something went wrong
+        report = Report(f":x: Could not build the bioluminescence report for {args.night}",
+                        [f"`{type(error).__name__}: {error}`"])
+
+    if args.dry_run:
+        (args.dry_run / "message.txt").write_text(report.text + "\n")
+        for path in report.attachments:
+            if path.parent != args.dry_run:
+                (args.dry_run / path.name).write_bytes(path.read_bytes())
+        print(report.text)
+        print("attachments:", *[p.name for p in report.attachments])
+        return
+    if os.environ.get("SLACK_BOT_TOKEN"):
+        send_slack(report, os.environ["SLACK_BOT_TOKEN"], os.environ["SLACK_CHANNEL"])
+    elif os.environ.get("SMTP_HOST"):
+        send_email(report)
+    else:
+        sys.exit("No delivery configured: set SLACK_BOT_TOKEN and SLACK_CHANNEL, or SMTP_* and REPORT_EMAIL.")
+    print("Report sent:", report.title)
+
+
+if __name__ == "__main__":
+    main()

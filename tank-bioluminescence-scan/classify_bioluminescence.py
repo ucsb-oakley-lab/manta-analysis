@@ -24,6 +24,7 @@ from moon_state import add_moon_state_metadata
 
 TIMESTAMP_RE = re.compile(r"20\d{6}T\d{6}Z")
 ARTIFACT_ROI_NORMALIZED = (0.05, 0.50, 0.08, 0.65)
+CANDIDATE_CLASSES = ("bottom_bioluminescence", "uncertain")
 CAMERA_WIDTH = 1920
 CAMERA_HEIGHT = 1080
 SAND_REGION_FIELDS = [
@@ -148,6 +149,78 @@ def add_track_features(df: pd.DataFrame, track_size: int) -> pd.DataFrame:
     return result
 
 
+EVENT_MAX_GAP_SEC = 1.0
+EVENT_MAX_BOX_GAP_PX = 16
+EVENT_COLUMNS = ["event_id", "event_rows", "event_first_sec", "event_last_sec"]
+
+
+def assign_events(
+    df: pd.DataFrame,
+    rows: pd.Series | None = None,
+    max_gap_sec: float = EVENT_MAX_GAP_SEC,
+    max_box_gap_px: float = EVENT_MAX_BOX_GAP_PX,
+) -> pd.DataFrame:
+    """Merge detections of one flash into events.
+
+    The scan samples a few frames per second, so one flash is often caught in
+    two or more samples, and a growing or drifting blob can move its centroid
+    into another ``spatial_track`` cell.  Detections in the same video are
+    linked when they are at most ``max_gap_sec`` apart and their boxes are at
+    most ``max_box_gap_px`` apart; events are the connected groups.  Only
+    ``rows`` (a boolean mask, default all) take part; other rows get no event.
+
+    Adds ``event_id`` (``<video stem>_f<first frame>``), ``event_rows``,
+    ``event_first_sec`` and ``event_last_sec``.
+    """
+    result = df.drop(columns=[column for column in EVENT_COLUMNS if column in df.columns])
+    for column in EVENT_COLUMNS:
+        result[column] = pd.Series(np.nan, index=result.index, dtype=object if column == "event_id" else float)
+    if rows is None:
+        rows = pd.Series(True, index=result.index)
+    subset = result.loc[rows.to_numpy(bool)]
+    if subset.empty:
+        return result
+
+    positions = {index: number for number, index in enumerate(subset.index)}
+    parent = list(range(len(subset)))
+
+    def find(item: int) -> int:
+        while parent[item] != item:
+            parent[item] = parent[parent[item]]
+            item = parent[item]
+        return item
+
+    for _, group in subset.groupby("video", sort=False):
+        group = group.sort_values("time_sec")
+        times = group["time_sec"].to_numpy(float)
+        x0 = group["bbox_x"].to_numpy(float)
+        y0 = group["bbox_y"].to_numpy(float)
+        x1 = x0 + group["bbox_width"].to_numpy(float)
+        y1 = y0 + group["bbox_height"].to_numpy(float)
+        ids = [positions[index] for index in group.index]
+        start = 0
+        for i in range(len(group)):
+            while times[i] - times[start] > max_gap_sec:
+                start += 1
+            for j in range(start, i):
+                gap_x = max(0.0, max(x0[i], x0[j]) - min(x1[i], x1[j]))
+                gap_y = max(0.0, max(y0[i], y0[j]) - min(y1[i], y1[j]))
+                if max(gap_x, gap_y) <= max_box_gap_px:
+                    root_i, root_j = find(ids[i]), find(ids[j])
+                    if root_i != root_j:
+                        parent[root_i] = root_j
+
+    roots = pd.Series([find(positions[index]) for index in subset.index], index=subset.index)
+    grouped = subset.groupby(roots)
+    first_frame = grouped["frame"].transform("min").astype(int)
+    stems = subset["video"].map(lambda value: Path(str(value)).stem)
+    result.loc[subset.index, "event_id"] = stems + "_f" + first_frame.astype(str)
+    result.loc[subset.index, "event_rows"] = grouped["frame"].transform("size").astype(float)
+    result.loc[subset.index, "event_first_sec"] = grouped["time_sec"].transform("min")
+    result.loc[subset.index, "event_last_sec"] = grouped["time_sec"].transform("max")
+    return result
+
+
 def classify(
     df: pd.DataFrame,
     masks: dict[str, np.ndarray],
@@ -215,7 +288,8 @@ def classify(
     )
     result.loc[artifact, "classification"] = "excluded_artifact"
     result.loc[artifact, "classification_reason"] = "fixed out-of-tank artifact ROI"
-    return result
+    # Events group candidate rows only; pulse_detail regroups after artifact masks.
+    return assign_events(result, result["classification"].isin(CANDIDATE_CLASSES))
 
 
 def write_classified_csv(df: pd.DataFrame, output_path: Path) -> None:
