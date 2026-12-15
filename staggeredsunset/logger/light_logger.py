@@ -380,6 +380,10 @@ def main():
 
     if os.name == "nt":
         os.system("")  # enable ANSI escape handling in the Windows console
+        # A process can inherit "ignore Ctrl-C" from whatever launched it (e.g. some
+        # IDEs, schedulers, or Start-Process from a non-interactive shell). Re-enable it
+        # so Ctrl-C always stops the logger cleanly.
+        ctypes.windll.kernel32.SetConsoleCtrlHandler(None, False)
     keep_awake(True)
     stop = threading.Event()
     loggers = [PortLogger(p, session_dir, stop) for p in dict.fromkeys(args.port)]
