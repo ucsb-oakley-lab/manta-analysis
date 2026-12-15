@@ -1,0 +1,19 @@
+{
+  "box_id": "BOX1",
+  "sensors": [
+    {"id": "L1", "channel": 0},
+    {"id": "L2", "channel": 1},
+    {"id": "L3", "channel": 2}
+  ],
+  "interval_s": 1.0,
+  "auto_gain": true,
+  "fixed_gain": 428,
+  "fixed_integration_ms": 200,
+  "max_integration_ms": 600,
+  "low_counts": 100,
+  "high_fraction": 0.8,
+  "dark_threshold_counts": 10,
+  "header_every_s": 60,
+  "watchdog_s": 15,
+  "reset_after_failed_cycles": 60
+}
