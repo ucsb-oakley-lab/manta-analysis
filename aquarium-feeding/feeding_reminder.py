@@ -213,7 +213,7 @@ def build_message(sheet_id: str, day: date) -> str:
 
     line = daily_line(day)
     who = mention(person, load_slack_ids())
-    message = f":fish: *Feeding tonight, {when}*\n{line.replace('{feeder}', who, 1)}"
+    message = f":ostracod: *Feeding tonight, {when}*\n{line.replace('{feeder}', who, 1)}"
     if notes:
         message += f"\nNote: {notes}"
     return message

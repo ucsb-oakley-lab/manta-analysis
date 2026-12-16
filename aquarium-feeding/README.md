@@ -3,7 +3,7 @@
 Every day at 14:00, monocle posts who is feeding the aquarium that evening to
 #aquaristcrew_covidays, for example:
 
-> :fish: **Feeding tonight, Mon Mar 14**
+> :ostracod: **Feeding tonight, Mon Mar 14**
 > Happy Pi Day! The fish would like a slice too. @Nolan is serving their version tonight.
 
 The name comes from the lab's feeding schedule Google Sheet (one tab per month,
