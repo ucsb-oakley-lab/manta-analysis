@@ -1,0 +1,19 @@
+# Slack app manifest for the feeding reminder. At https://api.slack.com/apps choose
+# Create New App > From a manifest, pick the workspace, and paste this file.
+display_information:
+  name: Aquarium Feeding
+  description: Posts who is feeding the aquarium each evening, from the lab's feeding schedule.
+  background_color: "#1d6fa5"
+features:
+  bot_user:
+    display_name: Aquarium Feeding
+    always_online: false
+oauth_config:
+  scopes:
+    bot:
+      - chat:write
+      - users:read
+settings:
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false
