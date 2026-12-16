@@ -87,6 +87,24 @@ def moon_illumination_fraction(phase_age_days: float) -> float:
     return float(0.5 * (1.0 - np.cos(angle)))
 
 
+PRINCIPAL_PHASE_WINDOW_DAYS = 1.0
+
+
+def moon_phase_name(phase_age_days: float) -> str:
+    """Name the phase from lunar age in days.
+
+    New, first quarter, full and last quarter are used only within a day of the exact
+    phase; between them the moon is a waxing/waning crescent or gibbous.
+    """
+    age = phase_age_days % SYNODIC_MONTH_DAYS
+    quarter = SYNODIC_MONTH_DAYS / 4.0
+    for name, center in (("new moon", 0.0), ("first quarter", quarter), ("full moon", 2 * quarter),
+                         ("last quarter", 3 * quarter), ("new moon", SYNODIC_MONTH_DAYS)):
+        if abs(age - center) <= PRINCIPAL_PHASE_WINDOW_DAYS:
+            return name
+    return ("waxing crescent", "waxing gibbous", "waning gibbous", "waning crescent")[int(age // quarter)]
+
+
 def continuous_moon_phase_age(simulator_dt: datetime) -> float:
     """Estimate lunar phase age continuously rather than once per calendar day."""
     new_moon_epoch = datetime(2000, 1, 6, 18, 14, tzinfo=timezone.utc)

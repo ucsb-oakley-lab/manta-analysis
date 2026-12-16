@@ -323,11 +323,19 @@ def main() -> None:
     missing = required.difference(df.columns)
     if missing:
         raise SystemExit(f"Input CSV is missing columns: {', '.join(sorted(missing))}")
+    reference_output = args.reference_output or args.output.parent / "sand_references"
+    if df.empty:
+        # A night with no detections still gets a classified file, so it is not retried every run.
+        reference_output.mkdir(parents=True, exist_ok=True)
+        empty = df.reindex(columns=[*df.columns, "classification", "classification_reason"])
+        write_sand_regions([], reference_output / "sand_regions.csv")
+        write_classified_csv(empty, args.output)
+        print(f"No detections in {args.input}; wrote an empty classified CSV to {args.output}")
+        return
     if args.simulator_log is not None:
         if not args.simulator_log.exists():
             raise SystemExit(f"Simulator log does not exist: {args.simulator_log}")
         df = add_moon_state_metadata(df, args.simulator_log)
-    reference_output = args.reference_output or args.output.parent / "sand_references"
     reference_output.mkdir(parents=True, exist_ok=True)
     masks, reference_grays, regions = build_reference(df, reference_output)
     result = classify(df, masks, reference_grays, args.min_track_span)

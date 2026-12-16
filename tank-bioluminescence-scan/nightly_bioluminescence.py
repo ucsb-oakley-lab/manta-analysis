@@ -173,6 +173,14 @@ def write_scanned_night(
     return raw_path, row_count
 
 
+def csv_has_rows(path: Path) -> bool:
+    """True when a CSV holds at least one row after its header."""
+    with Path(path).open(newline="", encoding="utf-8") as source:
+        reader = csv.reader(source)
+        next(reader, None)
+        return next(reader, None) is not None
+
+
 def classification_worklist(
     output_dir: Path, reclassify_nights: Collection[str] = ()
 ) -> list[tuple[str, Path, Path]]:

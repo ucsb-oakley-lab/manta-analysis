@@ -648,7 +648,7 @@ def scan_directory(input_dir: Path, output_dir: Path, sample_rate_hz: float, bla
         with csv_path.open("w", newline="") as fh:
             writer = csv.DictWriter(
                 fh,
-                fieldnames=list(all_results[0].keys()) if all_results else ["video"],
+                fieldnames=DETECTION_FIELDS,
             )
             writer.writeheader()
             writer.writerows(all_results)
