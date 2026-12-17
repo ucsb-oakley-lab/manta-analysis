@@ -1,7 +1,11 @@
-"""Blob height over time for timestamped nights, with simulator moonrise and moonset.
+"""Blob height over one night, with simulator moonrise/moonset and the moon's phase.
 
-Same plot as the notebook's "Plot nights with new fileformat (timestamps.)" cell,
-packaged so the daily report can draw it for a single night.
+The one place this plot is drawn: the notebook's "Plot nights with new fileformat
+(timestamps.)" cell and the daily report (daily_report.py) both call
+plot_night_timeline, so a change here shows up in both.
+
+    detections = timestamped_detections(pd.read_csv(candidate_csv), simulator_settings)
+    fig = plot_night_timeline(detections, "20261214", simulator_settings)
 """
 from __future__ import annotations
 
@@ -12,25 +16,34 @@ from zoneinfo import ZoneInfo
 
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 from astral import Observer, moon
 
+from moon_state import (
+    SYNODIC_MONTH_DAYS,
+    continuous_moon_phase_age,
+    moon_illumination_fraction,
+    moon_phase_name,
+)
+
 DEFAULT_SITE_TZ = "America/Panama"
+PLOT_REFERENCE = datetime(2000, 1, 1, 18, 0)  # every night is drawn on this 16:00–06:00 axis
 
 
-def _settings(simulator_settings: pd.Series) -> tuple[ZoneInfo, str, ZoneInfo, str, Observer]:
-    display_name = str(simulator_settings["display_timezone"])
-    site_name = (
-        str(simulator_settings["site_timezone"])
-        if "site_timezone" in simulator_settings.index
-        else DEFAULT_SITE_TZ
-    )
-    observer = Observer(
+def site_timezone_name(simulator_settings: pd.Series) -> str:
+    """The simulator's site time zone; older simulator logs have none and mean Panama."""
+    if "site_timezone" in simulator_settings.index:
+        return str(simulator_settings["site_timezone"])
+    return DEFAULT_SITE_TZ
+
+
+def _observer(simulator_settings: pd.Series) -> Observer:
+    return Observer(
         latitude=float(simulator_settings["simulator_latitude"]),
         longitude=float(simulator_settings["simulator_longitude"]),
         elevation=0,
     )
-    return ZoneInfo(display_name), display_name, ZoneInfo(site_name), site_name, observer
 
 
 def _timestamp_from_video(value, display_tz: ZoneInfo):
@@ -41,7 +54,19 @@ def _timestamp_from_video(value, display_tz: ZoneInfo):
     return utc_time.astimezone(display_tz).replace(tzinfo=None)
 
 
+def timestamped_detections(detections: pd.DataFrame, simulator_settings: pd.Series) -> pd.DataFrame:
+    """Rows from videos with a timestamp in their name, with a clock_time column (display time zone)."""
+    display_tz = ZoneInfo(str(simulator_settings["display_timezone"]))
+    df = detections.copy()
+    df["clock_time"] = df["video"].map(lambda value: _timestamp_from_video(value, display_tz))
+    df = df.dropna(subset=["clock_time"]).copy()
+    df["clock_time"] = pd.to_datetime(df["clock_time"]) + pd.to_timedelta(df["time_sec"], unit="s")
+    df["night"] = df["night"].astype(str)
+    return df
+
+
 def lunar_events(night: str, observer: Observer, site_tz: ZoneInfo) -> list[tuple[str, datetime]]:
+    """Moonrise and moonset from 16:00 to 06:00 of the night, on the site's clock."""
     night_date = datetime.strptime(night, "%Y%m%d").date()
     night_start = datetime.combine(night_date, datetime.min.time()).replace(hour=18, tzinfo=site_tz)
     window_start = night_start - timedelta(hours=2)
@@ -61,50 +86,71 @@ def lunar_events(night: str, observer: Observer, site_tz: ZoneInfo) -> list[tupl
     return sorted(events, key=lambda item: item[1])
 
 
-def plot_blob_timeline(detections: pd.DataFrame, nights: list[str], simulator_settings: pd.Series):
-    """Return a figure with one panel per night, or None if no night has timestamped rows."""
-    display_tz, display_name, site_tz, site_name, observer = _settings(simulator_settings)
-    df = detections.copy()
-    df["night"] = df["night"].astype(str)
-    df = df[df["night"].isin(nights)]
-    df["clock_time"] = df["video"].map(lambda value: _timestamp_from_video(value, display_tz))
-    df = df.dropna(subset=["clock_time"])
-    if df.empty:
-        return None
-    df["clock_time"] = pd.to_datetime(df["clock_time"]) + pd.to_timedelta(df["time_sec"], unit="s")
-    nights = sorted(df["night"].unique())
+def draw_moon(ax, phase_age: float) -> None:
+    """Moon disk lit as seen with waxing on the right; the terminator is a half-ellipse."""
+    angle = 2 * np.pi * (phase_age % SYNODIC_MONTH_DAYS) / SYNODIC_MONTH_DAYS
+    y = np.linspace(-1, 1, 201)
+    half_width = np.sqrt(1 - y ** 2)
+    terminator = np.cos(angle) * half_width
+    if angle <= np.pi:  # waxing: lit from the terminator to the right limb
+        lit_x = np.concatenate([half_width, terminator[::-1]])
+    else:  # waning: lit from the left limb to the mirrored terminator
+        lit_x = np.concatenate([-half_width, -terminator[::-1]])
+    ax.add_patch(plt.Circle((0, 0), 1, color="#2b2f36"))
+    ax.fill(lit_x, np.concatenate([y, y[::-1]]), color="#f4e9c1", linewidth=0)
+    ax.add_patch(plt.Circle((0, 0), 1, fill=False, edgecolor="#8a8f98", linewidth=0.8))
+    ax.set_xlim(-1.08, 1.08)
+    ax.set_ylim(-1.08, 1.08)
+    ax.set_aspect("equal")
+    ax.axis("off")
 
-    plot_reference = datetime(2000, 1, 1, 18, 0)
-    fig, axes = plt.subplots(len(nights), 1, sharex=True, figsize=(15, max(4, 3.5 * len(nights))))
-    axes = [axes] if len(nights) == 1 else list(axes)
-    for ax, night in zip(axes, nights):
-        night_df = df[df["night"] == night]
-        night_start = datetime.strptime(night, "%Y%m%d").replace(hour=18)
-        plot_times = pd.Timestamp(plot_reference) + (night_df["clock_time"] - pd.Timestamp(night_start))
-        sand = (
-            night_df["classification"].eq("reflection_suspect")
-            if "classification" in night_df.columns
-            else pd.Series(False, index=night_df.index)
-        )
-        if (~sand).any():
-            ax.scatter(plot_times[~sand], night_df.loc[~sand, "y_flipped"], s=8, color="blue",
-                       alpha=0.7, label="blob height")
-        if sand.any():
-            ax.scatter(plot_times[sand], night_df.loc[sand, "y_flipped"], s=8, color="lightcoral",
-                       alpha=0.7, label="sand blob height")
-        for name, event_time in lunar_events(night, observer, site_tz):
-            event_plot_time = pd.Timestamp(plot_reference) + (pd.Timestamp(event_time) - pd.Timestamp(night_start))
-            ax.axvline(event_plot_time, color="purple", linestyle="--", linewidth=1.5,
-                       label=f"{name} {event_time.strftime('%H:%M')}")
-        ax.set_title(f"{night} (timestamped files)", loc="left")
-        ax.set_ylabel("Height in aquarium view (pixels)")
-        ax.set_ylim(0, 1080)
-        ax.grid(True, alpha=0.25)
+
+def plot_night_timeline(detections: pd.DataFrame, night: str, simulator_settings: pd.Series):
+    """Figure of one night's blob heights; detections come from timestamped_detections.
+
+    Nights without detections are drawn too, with a note, the lunar events and the moon.
+    """
+    display_name = str(simulator_settings["display_timezone"])
+    site_name = site_timezone_name(simulator_settings)
+    site_tz = ZoneInfo(site_name)
+    night_df = detections[detections["night"].astype(str) == night]
+    night_start = datetime.strptime(night, "%Y%m%d").replace(hour=18, minute=0, second=0, microsecond=0)
+    # Phase at simulated midnight, on the same simulator clock as the moonrise/moonset lines.
+    phase_age = continuous_moon_phase_age((night_start + timedelta(hours=6)).replace(tzinfo=site_tz))
+
+    fig, ax = plt.subplots(figsize=(15, 4))
+    plot_times = pd.Timestamp(PLOT_REFERENCE) + (pd.to_datetime(night_df["clock_time"]) - pd.Timestamp(night_start))
+    sand_points = (
+        night_df["classification"].eq("reflection_suspect")
+        if "classification" in night_df.columns
+        else pd.Series(False, index=night_df.index)
+    )
+    non_sand_points = ~sand_points
+    if non_sand_points.any():
+        ax.scatter(plot_times.loc[non_sand_points], night_df.loc[non_sand_points, "y_flipped"], s=8,
+                   color="blue", alpha=0.7, label="blob height")
+    if sand_points.any():
+        ax.scatter(plot_times.loc[sand_points], night_df.loc[sand_points, "y_flipped"], s=8,
+                   color="lightcoral", alpha=0.7, label="sand blob height")
+    if night_df.empty:
+        ax.text(0.5, 0.5, "No candidate detections", transform=ax.transAxes, ha="center", va="center",
+                fontsize=13, color="#666666")
+    for event_name, event_time in lunar_events(night, _observer(simulator_settings), site_tz):
+        event_plot_time = pd.Timestamp(PLOT_REFERENCE) + (pd.Timestamp(event_time) - pd.Timestamp(night_start))
+        ax.axvline(event_plot_time, color="purple", linestyle="--", linewidth=1.5,
+                   label=f"{event_name} {event_time.strftime('%H:%M')}")
+    ax.set_title(f"{night} — {len(night_df)} candidate detections", loc="left")
+    ax.set_ylabel("Height in aquarium view (pixels)")
+    ax.set_ylim(0, 1080)
+    ax.set_xlim(PLOT_REFERENCE - timedelta(hours=2), PLOT_REFERENCE + timedelta(hours=12))
+    ax.xaxis.set_major_locator(mdates.HourLocator(interval=2))
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%H:%M"))
+    ax.set_xlabel(f"Plot time ({display_name}; lunar event clock: {site_name}, unshifted)")
+    ax.grid(True, alpha=0.25)
+    if ax.get_legend_handles_labels()[0]:
         ax.legend(loc="lower left")
-    axes[-1].set_xlabel(f"Plot time ({display_name}; lunar event clock: {site_name}, unshifted)")
-    axes[-1].set_xlim(plot_reference - timedelta(hours=2), plot_reference + timedelta(hours=12))
-    axes[-1].xaxis.set_major_locator(mdates.HourLocator(interval=2))
-    axes[-1].xaxis.set_major_formatter(mdates.DateFormatter("%H:%M"))
-    fig.suptitle("Detected blob positions — timestamped files", y=1.0)
+    draw_moon(ax.inset_axes([0.955, 1.02, 0.045, 0.2]), phase_age)
+    ax.text(0.95, 1.06, f"{moon_phase_name(phase_age).capitalize()}, {moon_illumination_fraction(phase_age):.0%} lit",
+            transform=ax.transAxes, ha="right", va="bottom", fontsize=11)
     fig.tight_layout()
     return fig

@@ -3,7 +3,8 @@
 Run by daily_run.sh after the notebook. The report starts with a line on how
 the recording went (recording_watch.py), then lists the night's spots flagged as
 possible new artifacts, with thumbnails and ready-to-paste entries. If no spot is
-flagged, it sends the blob-over-time plot for the night instead.
+flagged, it sends the night's blob-over-time plot instead (blob_timeline.py, the
+same plot as the notebook's, with moonrise, moonset and the moon's phase).
 If the notebook run failed, it sends the end of the run log.
 
 Delivery settings are read from the environment, normally from
@@ -42,7 +43,7 @@ import pandas as pd  # noqa: E402
 
 ANALYSIS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(ANALYSIS_DIR))
-from blob_timeline import plot_blob_timeline  # noqa: E402
+from blob_timeline import plot_night_timeline, timestamped_detections  # noqa: E402
 from nightly_bioluminescence import default_nas_output_dir, nas_mountpoint  # noqa: E402
 from pulse_detail import suggested_artifact_entry  # noqa: E402
 from recording_watch import recording_summary  # noqa: E402
@@ -141,13 +142,11 @@ def build_report(night: str, run_status: int | None, log_path: Path | None, work
         report = Report(f":white_check_mark: Night of {pretty}: no new artifacts flagged", [summary])
         candidates = pd.read_csv(ANALYSIS_DIR / "results" / "bioluminescence_candidates.csv", dtype={"night": str})
         settings = pd.read_csv(output_dir / "simulator_log.csv").iloc[0]
-        fig = plot_blob_timeline(candidates, [night], settings)
-        if fig is None:
-            report.lines.append("No timestamped candidate detections to plot.")
-        else:
-            plot_path = work_dir / f"{night}_blob_timeline.png"
-            fig.savefig(plot_path, dpi=110, bbox_inches="tight")
-            report.attachments.append(plot_path)
+        # The same plot as the notebook's timestamped-nights cell, drawn even when the night is empty.
+        fig = plot_night_timeline(timestamped_detections(candidates, settings), night, settings)
+        plot_path = work_dir / f"{night}_blob_timeline.png"
+        fig.savefig(plot_path, dpi=110, bbox_inches="tight")
+        report.attachments.append(plot_path)
     if len(older):
         report.lines.append(
             f"Still unreviewed from earlier nights: {', '.join(older['hotspot_id'])} (see the notebook's review cell)."
