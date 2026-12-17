@@ -1,8 +1,9 @@
 """Send the morning report for one night by Slack (or email).
 
-Run by daily_run.sh after the notebook. The report lists the night's spots
-flagged as possible new artifacts, with thumbnails and ready-to-paste entries.
-If no spot is flagged, it sends the blob-over-time plot for the night instead.
+Run by daily_run.sh after the notebook. The report starts with a line on how
+the recording went (recording_watch.py), then lists the night's spots flagged as
+possible new artifacts, with thumbnails and ready-to-paste entries. If no spot is
+flagged, it sends the blob-over-time plot for the night instead.
 If the notebook run failed, it sends the end of the run log.
 
 Delivery settings are read from the environment, normally from
@@ -44,6 +45,7 @@ sys.path.insert(0, str(ANALYSIS_DIR))
 from blob_timeline import plot_blob_timeline  # noqa: E402
 from nightly_bioluminescence import default_nas_output_dir, nas_mountpoint  # noqa: E402
 from pulse_detail import suggested_artifact_entry  # noqa: E402
+from recording_watch import recording_summary  # noqa: E402
 
 VIDEO_SUFFIXES = {".mp4", ".avi", ".mov", ".mkv", ".mts", ".wmv", ".m4v", ".ts"}
 CANDIDATE_CLASSES = ("bottom_bioluminescence", "uncertain")
@@ -229,6 +231,10 @@ def main() -> None:
     except Exception as error:  # still tell the user something went wrong
         report = Report(f":x: Could not build the bioluminescence report for {args.night}",
                         [f"`{type(error).__name__}: {error}`"])
+    try:  # how the recorder did that night, from the clips on the NAS
+        report.lines.insert(0, recording_summary(args.night, nas_mountpoint() / "aquarium" / "2026Pan"))
+    except Exception as error:
+        report.lines.insert(0, f":warning: Could not summarize the recording: `{type(error).__name__}: {error}`")
 
     if args.dry_run:
         (args.dry_run / "message.txt").write_text(report.text + "\n")
