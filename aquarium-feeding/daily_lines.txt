@@ -2,369 +2,369 @@
 # Format: MM-DD, a space, then the line. {feeder} is replaced with the person
 # feeding that night (as a Slack mention) and must appear exactly once.
 # Edit freely; check the file afterwards with: python3 feeding_reminder.py --check-lines
-01-01 Happy New Year! The fish made one resolution: eat on time. {feeder} is making it come true tonight.
-01-02 The fish are still recovering from New Year's Eve. {feeder} is bringing the recovery breakfast.
+01-01 Happy New Year! The ostracods made one resolution: eat on time. {feeder} is making it come true tonight.
+01-02 The o-cods are still recovering from New Year's Eve. {feeder} is bringing the recovery breakfast.
 01-03 First full week of the year, and the tanks would like to start it fed. {feeder}, you're up.
-01-04 New year, same hungry fish. {feeder} has the honor tonight.
+01-04 New year, same hungry 'cods'. {feeder} has the honor tonight.
 01-05 Rumor has it the ostracods have been rehearsing their light show. {feeder} gets front-row seats at feeding time.
 01-06 The tanks don't care that it's cold outside. They care that {feeder} is bringing dinner.
 01-07 Tonight's dinner service is brought to you by {feeder}. Tips accepted in the form of happy bubbles.
-01-08 Please remain calm: {feeder} is feeding tonight and the fish have been told.
-01-09 Fun fact: fish can't hold a fork. That's why {feeder} is serving tonight.
-01-10 The fish have reviewed the schedule and approve of {feeder}. Five stars, no notes.
-01-11 1/11 looks like a tiny fence. The fish are lined up behind it waiting for {feeder}.
+01-08 Please remain calm: {feeder} is feeding tonight and the ostracods have been told.
+01-09 Fun fact: ostracods can't hold a fork. That's why {feeder} is serving tonight.
+01-10 The ostracods have reviewed the schedule and approve of {feeder}. Five stars, no notes.
+01-11 1/11 looks like a tiny fence. The ostracods are lined up behind it waiting for {feeder}.
 01-12 The tanks called. They said "blub." Translation: {feeder}, it's dinner time.
 01-13 Somewhere in the tank a snail started heading for the front this morning. It knows {feeder} is feeding tonight.
 01-14 Tonight's menu: whatever {feeder} brings, served with gratitude and zero table manners.
-01-15 Halfway through January and the fish are still eating like it's the holidays. {feeder}, good luck.
-01-16 Reminder: the fish do not take weekends, holidays, or excuses. Lucky for them, {feeder} is on duty.
-01-17 Ostracod dating tip: glow first, then eat. {feeder} is handling the eating part tonight.
-01-18 The water is wet, the fish are hungry, and {feeder} is feeding. All is right with the world.
-01-19 The fish wish to thank {feeder} in advance and apologize for the splashing.
+01-15 Halfway through January and the ostracods are still eating like it's the holidays. {feeder}, good luck.
+01-16 Reminder: the ostracods do not take weekends, holidays, or excuses. Lucky for them, {feeder} is on duty.
+01-17 Ostracod dating tip: eat then glow. {feeder} is handling the feeding part tonight.
+01-18 The water is wet, the ostracods are hungry, and {feeder} is feeding. All is right with the world.
+01-19 The ostracods wish to thank {feeder} in advance and apologize for the splashing.
 01-20 Tonight on Tank TV: "The Great Feeding," starring {feeder}.
-01-21 Hugging the fish is discouraged. Feeding them is encouraged. {feeder}, you know what to do.
-01-22 Scientists agree: a fed fish is a happy fish. {feeder} is running tonight's experiment.
+01-21 Hugging the ostracods is discouraged. Feeding them is encouraged. {feeder}, you know what to do.
+01-22 Scientists agree: a fed ostracod is a happy ostracod. {feeder} is running tonight's experiment.
 01-23 Every tank has a hero. Tonight it's {feeder}.
-01-24 The fish don't know what day it is. They do know {feeder} is coming.
+01-24 The ostracods don't know what day it is. They do know {feeder} is coming.
 01-25 January is long, but dinner is short. {feeder} is serving it tonight.
 01-26 Notice to all tanks: {feeder} is feeding tonight. Please form an orderly school.
-01-27 The fish practiced their puppy eyes all day. {feeder}, stay strong and stick to the portions.
-01-28 If the fish could write thank-you notes, {feeder} would get a stack tonight.
+01-27 The ostracods practiced their puppy eyes all day. {feeder}, stay strong and stick to the portions.
+01-28 If the ostracods could write thank-you notes, {feeder} would get a stack tonight.
 01-29 Now open: the finest underwater restaurant on campus, featuring guest chef {feeder}.
-01-30 The fish ran the numbers: the chance of dinner tonight is 100%, thanks to {feeder}.
-01-31 Last day of January! The fish close out the month strong, with {feeder} on feeding duty.
+01-30 The ostracods ran the numbers: the chance of dinner tonight is 100%, thanks to {feeder}.
+01-31 Last day of January! The ostracods close out the month strong, with {feeder} on feeding duty.
 02-01 February: the shortest month and the longest wait for dinner. {feeder} is ending the wait tonight.
-02-02 Happy Groundhog Day and World Wetlands Day! If the fish see {feeder}'s shadow, that means dinner.
+02-02 Happy Groundhog Day and World Wetlands Day! If the ostracods see {feeder}'s shadow, that means dinner.
 02-03 The tanks would like to report that they are, once again, hungry. {feeder} is on it.
-02-04 Small fish, big appetite, one {feeder}. The math works out tonight.
-02-05 Fish have an excellent memory for one thing: who feeds them. Tonight they'll remember {feeder}.
-02-06 Sea fireflies glow to find a date. The fish glow (metaphorically) when {feeder} shows up with dinner.
+02-04 Small ostracods, big appetite, one {feeder}. The math works out tonight.
+02-05 Ostracods have an excellent memory for one thing: who feeds them. Tonight they'll remember {feeder}.
+02-06 Sea fireflies glow to find a date. Tonight they'll glow a little brighter (metaphorically) when {feeder} shows up with dinner.
 02-07 Dinner reservations for all tanks have been confirmed under the name {feeder}.
-02-08 It's a great night to be a fish, because {feeder} is feeding.
-02-09 The fish have started a fan club. Tonight's honoree: {feeder}.
+02-08 It's a great night to be an ostracod, because {feeder} is feeding.
+02-09 The ostracods have started a fan club. Tonight's honoree: {feeder}.
 02-10 The tanks are open for dinner. Your server tonight is {feeder}.
 02-11 Happy International Day of Women and Girls in Science! Tonight's tank science is in the capable hands of {feeder}.
 02-12 Happy Darwin Day! Survival of the fittest is really survival of the fed. Thanks, {feeder}.
-02-13 Happy Galentine's Day! The fish love all their friends, but tonight they especially love {feeder}.
+02-13 Happy Galentine's Day! The ostracods love all their friends, but tonight they especially love {feeder}.
 02-14 Happy Valentine's Day! Roses are red, the tanks are wet, {feeder} is feeding, the best date yet.
-02-15 Leftover Valentine's chocolate is for humans only. The fish get real food from {feeder} tonight.
-02-16 The fish asked for a raise. We said no, but {feeder} is bringing dinner, which is close.
+02-15 Leftover Valentine's chocolate is for humans only. The ostracods get real food from {feeder} tonight.
+02-16 The ostracods asked for a raise. We said no, but {feeder} is bringing dinner, which is close.
 02-17 Feeding the tanks: a noble tradition carried on tonight by {feeder}.
-02-18 The fish would like to remind you that they are essential lab members. So is {feeder}, who's feeding tonight.
-02-19 A fish's day: swim, swim, wait for {feeder}, eat, swim. Tonight is the big moment.
-02-20 Fish never get tired of good news. Tonight's good news: {feeder} is feeding.
+02-18 The ostracods would like to remind you that they are essential lab members. So is {feeder}, who's feeding tonight.
+02-19 An ostracod's day: swim, swim, wait for {feeder}, eat, swim. Tonight is the big moment.
+02-20 Ostracods never get tired of good news. Tonight's good news: {feeder} is feeding.
 02-21 Tonight's feeding is sponsored by {feeder}, purveyor of fine flakes and frozen treats.
-02-22 2/22: a very even day. The fish evenly expect dinner from {feeder}.
-02-23 Somewhere, a fish is doing laps to work up an appetite for {feeder}'s cooking.
-02-24 The fish took a vote. It was unanimous: {feeder} should feed them tonight. Good news!
-02-25 Fish don't have eyelids, so they've been watching the door for {feeder} all day.
-02-26 Breaking: local fish very excited. Sources point to {feeder}, who is feeding tonight.
+02-22 2/22: a very even day. The ostracods evenly expect dinner from {feeder}.
+02-23 Somewhere, an ostracod is doing laps to work up an appetite for {feeder}'s cooking.
+02-24 The ostracods took a vote. It was unanimous: {feeder} should feed them tonight. Good news!
+02-25 Ostracods don't have eyelids, so they've been watching the door for {feeder} all day.
+02-26 Breaking: local ostracods very excited. Sources point to {feeder}, who is feeding tonight.
 02-27 Happy International Polar Bear Day! Our residents are smaller and warmer, but just as hungry for {feeder}'s visit.
-02-28 Last day of February (most years). The fish wrap up the month with dinner from {feeder}.
-02-29 Happy Leap Day!! What an ingenious paradox. The fish only get one of these every four years, and {feeder} is making it count.
-03-01 Happy World Seagrass Day! The fish say seagrass is great, but dinner from {feeder} is better.
-03-02 March came in like a lion. The fish came in like hungry fish. {feeder}, they're all yours.
+02-28 Last day of February (most years). The ostracods wrap up the month with dinner from {feeder}.
+02-29 Happy Leap Day!! What an ingenious paradox. The ostracods only get one of these every four years, and {feeder} is making it count.
+03-01 Happy World Seagrass Day! The ostracods say seagrass is great, but dinner from {feeder} is better.
+03-02 March came in like a lion. The ostracods came in like hungry ostracods. {feeder}, they're all yours.
 03-03 Happy World Wildlife Day! Tonight {feeder} is feeding the lab's own wildlife.
 03-04 March forth! (Get it?) {feeder} is marching forth to feed the tanks.
-03-05 The fish heard spring is coming. They'd like dinner first. {feeder} is on it.
+03-05 The ostracods heard spring is coming. They'd like dinner first. {feeder} is on it.
 03-06 Bioluminescence is light without heat. Feeding night is excitement without limits. {feeder} is on duty.
 03-07 Tonight's tank news: dinner at the usual time, served by {feeder}. Film at eleven.
 03-08 Happy International Women's Day! The tanks salute everyone who keeps them going, including {feeder} tonight.
-03-09 The fish have been extremely well behaved today. Probably. {feeder} can be the judge at feeding time.
-03-10 Fish can't whistle, but if they could, they'd whistle for {feeder}.
-03-11 Small fish, big fish, all fish: fed by {feeder} tonight.
+03-09 The ostracods have been extremely well behaved today. Probably. {feeder} can be the judge at feeding time.
+03-10 Ostracods can't whistle, but if they could, they'd whistle for {feeder}.
+03-11 Small ostracods, big ostracods, all ostracods: fed by {feeder} tonight.
 03-12 Rumor in the tank: {feeder} has the good stuff tonight.
-03-13 The fish have one question and it's "when?" The answer is "soon," because {feeder} is feeding.
-03-14 Happy Pi Day! The fish would like a slice too. {feeder} is serving their version tonight.
-03-15 Beware the Ides of March... unless you're a fish, because {feeder} is bringing dinner.
-03-16 Today's fish mood: hungry, with a chance of {feeder}.
+03-13 The ostracods have one question and it's "when?" The answer is "soon," because {feeder} is feeding.
+03-14 Happy Pi Day! The ostracods would like a slice too. {feeder} is serving their version tonight.
+03-15 Beware the Ides of March... unless you're an ostracod, because {feeder} is bringing dinner.
+03-16 Today's ostracod mood: hungry, with a chance of {feeder}.
 03-17 Happy St. Patrick's Day! No green drinks in the tanks, please. {feeder} is serving the regular menu.
-03-18 The fish are not picky eaters. They are, however, punctual eaters. {feeder}, don't be late.
-03-19 The fish wish to inform {feeder} that they have been "starving" for hours. (They have not.)
-03-20 Spring is just about here! The fish celebrate the only way they know how: eating whatever {feeder} brings.
+03-18 The ostracods are not picky eaters. They are, however, punctual eaters. {feeder}, don't be late.
+03-19 The ostracods wish to inform {feeder} that they have been "starving" for hours. (They have not.)
+03-20 Spring is just about here! The ostracods celebrate the only way they know how: eating whatever {feeder} brings.
 03-21 Happy International Day of Forests! Kelp forests count too, and so does {feeder}, who's feeding tonight.
-03-22 Happy World Water Day! The fish are big fans of water. And of {feeder}, who's feeding tonight.
+03-22 Happy World Water Day! The ostracods are big fans of water. And of {feeder}, who's feeding tonight.
 03-23 The tanks have a new hit single: "Waiting for {feeder}."
-03-24 The fish mood ring says: hungry. {feeder} has the cure.
+03-24 The ostracod mood ring says: hungry. {feeder} has the cure.
 03-25 Feeding night with {feeder}: the most anticipated event in the tanks since yesterday's feeding.
-03-26 The fish have been told {feeder} is feeding tonight. They are trying to play it cool. They are failing.
-03-27 If you see a fish doing laps, it's warming up for {feeder}'s dinner service.
+03-26 The ostracods have been told {feeder} is feeding tonight. They are trying to play it cool. They are failing.
+03-27 If you see an ostracod doing laps, it's warming up for {feeder}'s dinner service.
 03-28 The ostracods glow and {feeder} feeds. Teamwork makes the tank work.
 03-29 Tonight's feeding is a {feeder} production. No refunds.
-03-30 The fish's favorite word? Dinner. Second favorite? {feeder}.
-03-31 Last day of March! The fish say goodbye to the month with full bellies, thanks to {feeder}.
-04-01 Happy April Fools' Day! No prank tonight: the fish really do need feeding. {feeder}, that's you.
+03-30 The ostracods' favorite word? Dinner. Second favorite? {feeder}.
+03-31 Last day of March! The ostracods say goodbye to the month with full bellies, thanks to {feeder}.
+04-01 Happy April Fools' Day! No prank tonight: the ostracods really do need feeding. {feeder}, that's you.
 04-02 Fresh month, fresh flakes. {feeder} is feeding tonight.
-04-03 The fish heard about spring cleaning. They'd prefer spring feeding. {feeder} is on it.
+04-03 The ostracods heard about spring cleaning. They'd prefer spring feeding. {feeder} is on it.
 04-04 4/4: a square day for a square meal. {feeder} is serving.
-04-05 Things that glow in the dark: ostracods. Things that glow at feeding time: fish, when {feeder} arrives.
-04-06 The fish have prepared a short speech for {feeder}. It goes: "blub."
-04-07 Happy World Health Day! Healthy fish start with a good dinner, courtesy of {feeder}.
+04-05 Things that glow in the dark: ostracods. Things that glow even brighter at feeding time: ostracods, when {feeder} arrives.
+04-06 The ostracods have prepared a short speech for {feeder}. It goes: "blub."
+04-07 Happy World Health Day! Healthy ostracods start with a good dinner, courtesy of {feeder}.
 04-08 Tank weather report: calm waters, hungry residents, {feeder} incoming.
-04-09 The fish don't do spring break. Thankfully, {feeder} doesn't either, at least not tonight.
+04-09 The ostracods don't do spring break. Thankfully, {feeder} doesn't either, at least not tonight.
 04-10 Tonight's dinner is lovingly prepared by {feeder} and enthusiastically devoured by everyone else.
-04-11 Fish are excellent listeners. Tell them about your day, {feeder}, while you feed them.
-04-12 Somewhere a fish just whispered, "Is it {feeder} tonight?" Yes. Yes it is.
+04-11 Ostracods are excellent listeners. Tell them about your day, {feeder}, while you feed them.
+04-12 Somewhere an ostracod just whispered, "Is it {feeder} tonight?" Yes. Yes it is.
 04-13 The tanks run a tight ship. Captain {feeder} takes the helm for dinner.
-04-14 Feeding fish: the easiest way to be adored. {feeder}, enjoy the fame.
-04-15 Tax season for humans, snack season for fish. {feeder} is handling the important one.
-04-16 The fish would like to formally request seconds. {feeder} will formally decline.
-04-17 Fun fact: no fish has ever said no to dinner. {feeder} will confirm tonight.
+04-14 Feeding ostracods: the easiest way to be adored. {feeder}, enjoy the fame.
+04-15 Tax season for humans, snack season for ostracods. {feeder} is handling the important one.
+04-16 The ostracods would like to formally request seconds. {feeder} will formally decline.
+04-17 Fun fact: no ostracod has ever said no to dinner. {feeder} will confirm tonight. Also, today is Professor Oakley's birthday
 04-18 In the tanks it's always feeding o'clock somewhere. Tonight it's {feeder} o'clock.
-04-19 The fish have one item on their to-do list: wait for {feeder}.
+04-19 The ostracods have one item on their to-do list: wait for {feeder}.
 04-20 Tonight's chef: {feeder}. Tonight's critics: everyone with fins.
-04-21 Tomorrow is Earth Day, but the fish are focused on tonight, when {feeder} feeds them.
+04-21 Tomorrow is Earth Day, but the ostracods are focused on tonight, when {feeder} feeds them.
 04-22 Happy Earth Day! The planet is 71% ocean, and our tanks are a tiny piece of it. Thanks, {feeder}, for feeding them.
-04-23 The fish have been staring at the glass since noon. {feeder}, they know.
-04-24 Fish have no hands, which is why {feeder} is so important tonight.
-04-25 Happy World Penguin Day! We have zero penguins and plenty of hungry fish. {feeder} is feeding them.
+04-23 The ostracods have been staring at the glass since noon. {feeder}, they know.
+04-24 Ostracods have no hands, which is why {feeder} is so important tonight.
+04-25 Happy World Penguin Day! We have zero penguins and plenty of hungry ostracods. {feeder} is feeding them.
 04-26 Tank gossip: {feeder} is the best feeder this week. Don't tell the others.
-04-27 The fish are ready for their close-up and their dinner. {feeder}, bring both.
+04-27 The ostracods are ready for their close-up and their dinner. {feeder}, bring both.
 04-28 In a world of uncertainty, one thing is sure: {feeder} is feeding tonight.
-04-29 The fish have been practicing synchronized swimming for {feeder}'s arrival.
-04-30 Last day of April! The fish close out the month with dinner by {feeder}.
-05-01 Happy May Day! The fish declare a holiday and demand dinner. {feeder} is meeting their demands.
+04-29 The ostracods have been practicing synchronized swimming for {feeder}'s arrival.
+04-30 Last day of April! The ostracods close out the month with dinner by {feeder}.
+05-01 Happy May Day! The ostracods declare a holiday and demand dinner. {feeder} is meeting their demands.
 05-02 New month, same appetite. {feeder} is feeding tonight.
-05-03 Tomorrow is May the Fourth, but the fish say the Force is already with {feeder} tonight.
-05-04 May the Fourth be with you! And may {feeder} be with the fish tonight, with dinner.
-05-05 Happy Cinco de Mayo! The fish are celebrating with a five-star dinner from {feeder}.
-05-06 Fish don't have calendars, but they always know when it's {feeder}'s night.
-05-07 The ostracods glow, the fish swim, and {feeder} feeds. The circle of life.
+05-03 Tomorrow is May the Fourth, but the ostracods say the Force is already with {feeder} tonight.
+05-04 May the Fourth be with you! And may {feeder} be with the ostracods tonight, with dinner.
+05-05 Happy Cinco de Mayo! The ostracods are celebrating with a five-star dinner from {feeder}.
+05-06 Ostracods don't have calendars, but they always know when it's {feeder}'s night.
+05-07 The ostracods glow, the ostracods swim, and {feeder} feeds. The circle of life.
 05-08 Tonight, the role of Hero of the Tanks will be played by {feeder}.
-05-09 Fish life hack: swim to the front of the tank when {feeder} walks in.
-05-10 The fish asked for room service. {feeder} is delivering.
-05-11 Today's top story: fish eat dinner. Reporting live from the tanks: {feeder}.
-05-12 It's a beautiful night to feed some fish, {feeder}.
-05-13 The fish would like to point out that they've been very patient. Mostly. {feeder}, reward them.
+05-09 Ostracod life hack: swim to the front of the tank when {feeder} walks in.
+05-10 The ostracods asked for room service. {feeder} is delivering.
+05-11 Today's top story: ostracods eat dinner. Reporting live from the tanks: {feeder}.
+05-12 It's a beautiful night to feed some ostracods, {feeder}.
+05-13 The ostracods would like to point out that they've been very patient. Mostly. {feeder}, reward them.
 05-14 The tanks have reached peak hunger. {feeder} is the cure.
-05-15 Halfway through May and the fish haven't missed a meal. {feeder} keeps the streak alive tonight.
+05-15 Halfway through May and the ostracods haven't missed a meal. {feeder} keeps the streak alive tonight.
 05-16 Happy International Day of Light! Our ostracods take this one personally. {feeder} is feeding the tanks tonight.
-05-17 Feeding the tanks is easy. Resisting the fish's begging is hard. Stay strong, {feeder}.
-05-18 The fish are hosting a dinner party and {feeder} is the caterer.
-05-19 Tomorrow is for the bees. Tonight is for the fish, and {feeder} is feeding.
-05-20 Happy World Bee Day! No bees in the tanks, but the fish are buzzing about {feeder}'s visit.
-05-21 Fish can't clap, but they're applauding {feeder} in spirit.
+05-17 Feeding the tanks is easy. Resisting the ostracods' begging is hard. Stay strong, {feeder}.
+05-18 The ostracods are hosting a dinner party and {feeder} is the caterer.
+05-19 Tomorrow is for the bees. Tonight is for the ostracods, and {feeder} is feeding.
+05-20 Happy World Bee Day! No bees in the tanks, but the ostracods are buzzing about {feeder}'s visit.
+05-21 Ostracods can't clap, but they're applauding {feeder} in spirit.
 05-22 Happy International Day for Biological Diversity! Our tanks are a tiny, hungry slice of it. {feeder} is feeding them.
-05-23 Happy World Turtle Day! Turtles are slow, but our fish are fast when {feeder} arrives with dinner.
-05-24 The fish are on their best behavior for {feeder}. It won't last.
-05-25 Happy Towel Day! Don't panic: {feeder} is feeding the fish.
+05-23 Happy World Turtle Day! Turtles are slow, but our ostracods are fast when {feeder} arrives with dinner.
+05-24 The ostracods are on their best behavior for {feeder}. It won't last.
+05-25 Happy Towel Day! Don't panic: {feeder} is feeding the ostracods.
 05-26 Tonight's tank forecast: a 100% chance of {feeder}, with scattered flakes.
 05-27 If you hear tiny cheering from the tanks, it's because {feeder} is feeding tonight.
-05-28 Fish do not understand weekends, holidays, or deadlines. They understand {feeder}.
+05-28 Ostracods do not understand weekends, holidays, or deadlines. They understand {feeder}.
 05-29 Dinner time in the tanks. {feeder}, you have the floor (and the food).
-05-30 The fish say they're "basically starving." {feeder} knows better, but will feed them anyway.
-05-31 Last day of May! {feeder} is sending the fish into summer well fed.
-06-01 Hello June! The fish want summer to start with a good meal. {feeder} is serving.
-06-02 The days are getting longer, but the fish's patience isn't. {feeder}, go go go.
-06-03 The fish heard the word "summer" and assumed it meant extra snacks. {feeder} will clarify.
-06-04 Our tanks: home to fish, snails, and sky-high expectations for {feeder}.
+05-30 The ostracods say they're "basically starving." {feeder} knows better, but will feed them anyway.
+05-31 Last day of May! {feeder} is sending the ostracods into summer well fed.
+06-01 Hello June! The ostracods want summer to start with a good meal. {feeder} is serving.
+06-02 The days are getting longer, but the ostracods' patience isn't. {feeder}, go go go.
+06-03 The ostracods heard the word "summer" and assumed it meant extra snacks. {feeder} will clarify.
+06-04 Our tanks: home to ostracods, snails, and sky-high expectations for {feeder}.
 06-05 Happy World Environment Day! The tanks' environment includes dinner, and tonight that's {feeder}'s job.
-06-06 Tank status: clean water, happy fish, {feeder} on deck for dinner.
+06-06 Tank status: clean water, happy ostracods, {feeder} on deck for dinner.
 06-07 Tomorrow is World Oceans Day. Tonight is warm-up night with {feeder}.
 06-08 Happy World Oceans Day! Our tanks are tiny oceans, and {feeder} is their hero tonight.
-06-09 The fish want to know who's feeding them tonight. Plot twist: it's {feeder}.
+06-09 The ostracods want to know who's feeding them tonight. Plot twist: it's {feeder}.
 06-10 The ostracods have been glowing about {feeder} all week.
-06-11 Fish don't sweat, but they do get excited when {feeder} walks in.
+06-11 Ostracods don't sweat, but they do get excited when {feeder} walks in.
 06-12 Tonight, the tanks dine à la {feeder}.
-06-13 Some say the fish are always hungry. Those people are correct. {feeder}, good luck.
+06-13 Some say the ostracods are always hungry. Those people are correct. {feeder}, good luck.
 06-14 If the tanks had a review page, {feeder} would get five stars tonight.
-06-15 Halfway through June and the fish want you to know they're still hungry. {feeder} is on it.
+06-15 Halfway through June and the ostracods want you to know they're still hungry. {feeder} is on it.
 06-16 Happy World Sea Turtle Day! Our tanks are turtle-free, but {feeder} is feeding the residents we do have.
-06-17 Fun fact: the fish rate every feeder. Tonight {feeder} is going for a perfect score.
-06-18 The fish are lining up. {feeder}, you're the main event.
+06-17 Fun fact: the ostracods rate every feeder. Tonight {feeder} is going for a perfect score.
+06-18 The ostracods are lining up. {feeder}, you're the main event.
 06-19 The tanks are open for business and {feeder} is the guest of honor.
-06-20 The longest days of the year are here, and the fish want to spend them eating. {feeder} is feeding tonight.
-06-21 Summer is officially here (give or take a day)! The fish celebrate with dinner from {feeder}.
-06-22 Hot weather tip: the fish are cool, and {feeder} is even cooler for feeding them.
-06-23 Sea fireflies prefer the dark; fish prefer dinner. {feeder} handles the dinner part.
-06-24 The fish were told {feeder} is coming. They've been at the front of the tank ever since.
+06-20 The longest days of the year are here, and the ostracods want to spend them eating. {feeder} is feeding tonight.
+06-21 Summer is officially here (give or take a day)! The ostracods celebrate with dinner from {feeder}.
+06-22 Hot weather tip: the ostracods are cool, and {feeder} is even cooler for feeding them.
+06-23 Sea fireflies prefer the dark, but they like dinner even more. {feeder} handles the dinner part.
+06-24 The ostracods were told {feeder} is coming. They've been at the front of the tank ever since.
 06-25 Summer menu: same as the regular menu, served with extra flair by {feeder}.
 06-26 The tanks have one rule: whoever feeds us is our favorite. Tonight that's {feeder}.
-06-27 Do fish dream? If so, they dreamed about {feeder} feeding them tonight.
-06-28 Fish get no summer break. Neither does dinner. {feeder} is on duty.
-06-29 The fish are making a list of their favorite people. {feeder} just moved up.
-06-30 Last day of June! Halfway through the year, and the fish are 100% committed to dinner. So is {feeder}.
-07-01 Hello July! The fish are kicking off the month with dinner from {feeder}.
-07-02 The fish have no summer plans except eating. {feeder} is helping them stick to the plan.
+06-27 Do ostracods dream? If so, they dreamed about {feeder} feeding them tonight.
+06-28 Ostracods get no summer break. Neither does dinner. {feeder} is on duty.
+06-29 The ostracods are making a list of their favorite people. {feeder} just moved up.
+06-30 Last day of June! Halfway through the year, and the ostracods are 100% committed to dinner. So is {feeder}.
+07-01 Hello July! The ostracods are kicking off the month with dinner from {feeder}.
+07-02 The ostracods have no summer plans except eating. {feeder} is helping them stick to the plan.
 07-03 Tomorrow is fireworks day. Tonight is flakes day, courtesy of {feeder}.
 07-04 Happy Fourth of July! Fireworks are fun, but the ostracods were doing light shows first. {feeder} is feeding the tanks tonight.
-07-05 The fish slept through the fireworks. Now they're hungry. {feeder}, you're up.
-07-06 Tonight's fish special: whatever {feeder} serves, devoured in seconds.
-07-07 7/7: lucky sevens! The fish feel lucky because {feeder} is feeding.
-07-08 Fish fact: they can see you coming. {feeder}, act natural.
-07-09 The tanks are calm, the fish are hungry, and {feeder} is ready.
-07-10 The fish would like to formally thank {feeder} for tonight's service.
-07-11 The fish have a single summer goal: be fed by {feeder}. Goal achieved tonight.
+07-05 The ostracods slept through the fireworks. Now they're hungry. {feeder}, you're up.
+07-06 Tonight's ostracod special: whatever {feeder} serves, devoured in seconds.
+07-07 7/7: lucky sevens! The ostracods feel lucky because {feeder} is feeding.
+07-08 Ostracod fact: they can see you coming. {feeder}, act natural.
+07-09 The tanks are calm, the ostracods are hungry, and {feeder} is ready.
+07-10 The ostracods would like to formally thank {feeder} for tonight's service.
+07-11 The ostracods have a single summer goal: be fed by {feeder}. Goal achieved tonight.
 07-12 In the tanks, {feeder} is a celebrity. Please do not sign the glass on your way out.
-07-13 Some fish swim upstream. Ours just swim toward {feeder}.
-07-14 The fish are throwing a dinner party. Host: {feeder}. Dress code: fins.
-07-15 Halfway through July and the fish are still not tired of dinner. {feeder} is serving.
-07-16 The fish have been warned: {feeder} runs a tight dinner service.
-07-17 Summer nights are for glowing ostracods and well-fed fish. {feeder} handles the fish.
+07-13 Salmon swim upstream. Our ostracods just swim toward {feeder}.
+07-14 The ostracods are throwing a dinner party. Host: {feeder}. Dress code: shells.
+07-15 Halfway through July and the ostracods are still not tired of dinner. {feeder} is serving.
+07-16 The ostracods have been warned: {feeder} runs a tight dinner service.
+07-17 Summer nights are for glowing ostracods and well-fed ostracods. {feeder} handles the well-fed part.
 07-18 Breaking news from the tanks: dinner is mandatory. {feeder} is on the case.
-07-19 The fish are on vacation at a very small, very wet resort. Room service by {feeder}.
-07-20 Tonight's feeding is one small step for {feeder}, one giant meal for fishkind.
-07-21 Fish can't take selfies, but they'd take one with {feeder} tonight.
+07-19 The ostracods are on vacation at a very small, very wet resort. Room service by {feeder}.
+07-20 Tonight's feeding is one small step for {feeder}, one giant meal for ostracod-kind.
+07-21 Ostracods can't take selfies, but they'd take one with {feeder} tonight.
 07-22 Today's tank horoscope: a mysterious stranger brings food. Spoiler: it's {feeder}.
-07-23 The fish asked for a beach day. They got {feeder} with dinner instead. Even better.
-07-24 Feeding fish in summer: zero sunscreen required. Enjoy, {feeder}.
-07-25 The fish have been extra hungry since this morning. Coincidence? {feeder} is feeding tonight.
-07-26 Tonight's menu has been approved by the fish committee. {feeder} is serving.
-07-27 Fish don't do small talk. They do dinner. {feeder}, keep it efficient.
-07-28 The tanks are humming with anticipation. That's the filter, but also the fish waiting for {feeder}.
-07-29 Your mission, {feeder}, should you choose to accept it: feed the fish.
-07-30 The fish want summer to last forever, as long as {feeder} keeps feeding them.
-07-31 Last day of July! The fish say thank you, {feeder}, for ending the month right.
-08-01 Hello August! The fish start the month the way they start every day: hungry. {feeder} is on it.
-08-02 The fish have been doing summer fitness. Now they want dinner. {feeder}, deliver.
-08-03 Tonight, all eyes are on {feeder}. Fish eyes, specifically.
-08-04 The fish are sorry for being dramatic about dinner. Not really. {feeder} is feeding tonight.
-08-05 A fed fish is a quiet fish. {feeder} keeps the peace tonight.
+07-23 The ostracods asked for a beach day. They got {feeder} with dinner instead. Even better.
+07-24 Feeding ostracods in summer: zero sunscreen required. Enjoy, {feeder}.
+07-25 The ostracods have been extra hungry since this morning. Coincidence? {feeder} is feeding tonight.
+07-26 Tonight's menu has been approved by the ostracod committee. {feeder} is serving.
+07-27 Ostracods don't do small talk. They do dinner. {feeder}, keep it efficient.
+07-28 The tanks are humming with anticipation. That's the filter, but also the ostracods waiting for {feeder}.
+07-29 Your mission, {feeder}, should you choose to accept it: feed the ostracods.
+07-30 The ostracods want summer to last forever, as long as {feeder} keeps feeding them.
+07-31 Last day of July! The ostracods say thank you, {feeder}, for ending the month right.
+08-01 Hello August! The ostracods start the month the way they start every day: hungry. {feeder} is on it.
+08-02 The ostracods have been doing summer fitness. Now they want dinner. {feeder}, deliver.
+08-03 Tonight, all eyes are on {feeder}. Ostracod eyes, specifically.
+08-04 The ostracods are sorry for being dramatic about dinner. Not really. {feeder} is feeding tonight.
+08-05 A fed ostracod is a quiet ostracod. {feeder} keeps the peace tonight.
 08-06 Tonight's dinner bell rings for {feeder}.
-08-07 The fish are convinced {feeder} is the best feeder ever. Prove them right.
-08-08 Happy International Cat Day! Please keep all cats away from the tanks. {feeder} is feeding the fish instead.
-08-09 The fish are counting down the minutes until {feeder} arrives. They can't count, but they're trying.
+08-07 The ostracods are convinced {feeder} is the best feeder ever. Prove them right.
+08-08 Happy International Cat Day! Please keep all cats away from the tanks. {feeder} is feeding the ostracods instead.
+08-09 The ostracods are counting down the minutes until {feeder} arrives. They can't count, but they're trying.
 08-10 It's hot out there. In the tanks it's dinner time, and {feeder} is the chef.
-08-11 Ostracods are tiny, glowing, and very serious about romance. Fish are very serious about dinner. {feeder} serves the fish.
-08-12 Happy World Elephant Day! Our fish are tiny, but they eat with elephant-sized enthusiasm. {feeder}, be prepared.
-08-13 Tonight's feeding is brought to you by {feeder} and the letter F (for fish).
-08-14 The fish voted {feeder} "Most Likely to Bring Dinner." The award is presented tonight.
-08-15 Halfway through August and the fish want a summer snack. {feeder} is on duty.
-08-16 It's meteor shower season. The fish would rather have a flake shower. {feeder}, make it rain (gently).
-08-17 Fish can't text, so consider this their message: "{feeder} pls feed us."
+08-11 Ostracods are tiny, glowing, and very serious about romance. They're even more serious about dinner. {feeder} is serving.
+08-12 Happy World Elephant Day! Our ostracods are tiny, but they eat with elephant-sized enthusiasm. {feeder}, be prepared.
+08-13 Tonight's feeding is brought to you by {feeder} and the letter O (for ostracod).
+08-14 The ostracods voted {feeder} "Most Likely to Bring Dinner." The award is presented tonight.
+08-15 Halfway through August and the ostracods want a summer snack. {feeder} is on duty.
+08-16 It's meteor shower season. The ostracods would rather have a flake shower. {feeder}, make it rain (gently).
+08-17 Ostracods can't text, so consider this their message: "{feeder} pls feed us."
 08-18 Somewhere in the tank, a snail just heard that {feeder} is feeding tonight. It will arrive next week.
-08-19 Tonight {feeder} has one job, and the fish are counting on it.
-08-20 The fish have an idea: dinner. {feeder} has the same idea. Great minds.
+08-19 Tonight {feeder} has one job, and the ostracods are counting on it.
+08-20 The ostracods have an idea: dinner. {feeder} has the same idea. Great minds.
 08-21 Tank report: all residents present, all residents hungry, {feeder} en route.
-08-22 The fish appreciate every feeder, but tonight they especially appreciate {feeder}.
+08-22 The ostracods appreciate every feeder, but tonight they especially appreciate {feeder}.
 08-23 The tanks don't care that summer is ending. They care that {feeder} is feeding.
-08-24 The fish are composing a ballad in honor of {feeder}. It's mostly bubbles.
+08-24 The ostracods are composing a ballad in honor of {feeder}. It's mostly bubbles.
 08-25 Late-summer dinner special at the tanks, served by {feeder}.
-08-26 If the fish could cook, they'd make their own dinner. They can't, so {feeder} is feeding them.
-08-27 The fish have rehearsed their "we're so hungry" faces all day. {feeder}, don't fall for it.
+08-26 If the ostracods could cook, they'd make their own dinner. They can't, so {feeder} is feeding them.
+08-27 The ostracods have rehearsed their "we're so hungry" faces all day. {feeder}, don't fall for it.
 08-28 The tanks are open late tonight, and {feeder} is the guest chef.
 08-29 Tonight's feeding is going to be legendary. No pressure, {feeder}.
-08-30 Happy International Whale Shark Day! Whale sharks eat plankton by the ton. Our fish eat a pinch, served by {feeder}.
-08-31 Last day of August! The fish say farewell to summer with a meal from {feeder}.
-09-01 Hello September! The fish are going back to school (a school of fish). {feeder} is serving lunch.
-09-02 New month, new start, same hungry fish. {feeder} is feeding tonight.
-09-03 The fish would like to remind everyone that they are excellent lab members, and so is {feeder}.
-09-04 Fall is coming, but the fish's appetite isn't changing. {feeder} is on it.
+08-30 Happy International Whale Shark Day! Whale sharks eat plankton by the ton. Our ostracods eat a pinch, served by {feeder}.
+08-31 Last day of August! The ostracods say farewell to summer with a meal from {feeder}.
+09-01 Hello September! The ostracods are heading back to school. {feeder} is serving lunch.
+09-02 New month, new start, same hungry ostracods. {feeder} is feeding tonight.
+09-03 The ostracods would like to remind everyone that they are excellent lab members, and so is {feeder}.
+09-04 Fall is coming, but the ostracods' appetite isn't changing. {feeder} is on it.
 09-05 The tanks are standing by for {feeder}'s arrival.
-09-06 The fish are hosting a small gathering tonight. Food by {feeder}.
-09-07 Fish fun fact: they never complain about the menu. {feeder}, enjoy the easy crowd.
-09-08 Tonight the fish will dine like royalty, because {feeder} is the royal chef.
-09-09 9/9: the fish give {feeder} a 9 out of 9 for feeding them tonight.
-09-10 The fish heard that {feeder} is feeding tonight and started swimming in happy circles.
+09-06 The ostracods are hosting a small gathering tonight. Food by {feeder}.
+09-07 Ostracod fun fact: they never complain about the menu. {feeder}, enjoy the easy crowd.
+09-08 Tonight the ostracods will dine like royalty, because {feeder} is the royal chef.
+09-09 9/9: the ostracods give {feeder} a 9 out of 9 for feeding them tonight.
+09-10 The ostracods heard that {feeder} is feeding tonight and started swimming in happy circles.
 09-11 Tonight {feeder} is looking after the tanks. Thank you for keeping our critters cared for.
-09-12 The fish aren't saying they're the best part of the lab, but they're not not saying it. {feeder} is feeding them tonight.
-09-13 The fish are terrible at waiting. {feeder}, don't keep them in suspense.
-09-14 Tonight in the tanks: dinner and a show. Dinner by {feeder}, show by the fish.
-09-15 Halfway through September and the fish are thriving, thanks to people like {feeder}.
-09-16 The fish have been told to be on their best behavior for {feeder}. Results may vary.
-09-17 Fish appreciation night continues, with {feeder} at the helm.
-09-18 Tomorrow everyone talks like a pirate. Tonight {feeder} feeds the fish like one. Arr.
-09-19 Ahoy! It's Talk Like a Pirate Day. Captain {feeder} be feedin' the fishies tonight, arr!
-09-20 The fish have been spotted rehearsing their gratitude for {feeder}.
+09-12 The ostracods aren't saying they're the best part of the lab, but they're not not saying it. {feeder} is feeding them tonight.
+09-13 The ostracods are terrible at waiting. {feeder}, don't keep them in suspense.
+09-14 Tonight in the tanks: dinner and a show. Dinner by {feeder}, show by the ostracods.
+09-15 Halfway through September and the ostracods are thriving, thanks to people like {feeder}.
+09-16 The ostracods have been told to be on their best behavior for {feeder}. Results may vary.
+09-17 Ostracod appreciation night continues, with {feeder} at the helm.
+09-18 Tomorrow everyone talks like a pirate. Tonight {feeder} feeds the ostracods like one. Arr.
+09-19 Ahoy! It's Talk Like a Pirate Day. Captain {feeder} be feedin' the ostracods tonight, arr!
+09-20 The ostracods have been spotted rehearsing their gratitude for {feeder}.
 09-21 Feeding the tanks: part science, part art, all {feeder} tonight.
-09-22 Fall is just about here, and the fish want a cozy dinner. {feeder} is on it.
+09-22 Fall is just about here, and the ostracods want a cozy dinner. {feeder} is on it.
 09-23 Leaves are falling somewhere. In the tanks, flakes are falling, courtesy of {feeder}.
-09-24 The fish are big fans of autumn, mostly because {feeder} is feeding tonight.
-09-25 The fish have no pumpkin spice requests. They just want dinner from {feeder}.
-09-26 Wondering who's the most popular person in the lab tonight? It's {feeder}. Ask the fish.
-09-27 Tonight the fish dine with {feeder}. Fins off the table, please.
-09-28 The fish have started a countdown to dinner. It ends when {feeder} arrives.
-09-29 The tanks are as clear as {feeder}'s mission tonight: feed the fish.
-09-30 Last day of September! The fish end the month well fed, thanks to {feeder}.
+09-24 The ostracods are big fans of autumn, mostly because {feeder} is feeding tonight.
+09-25 The ostracods have no pumpkin spice requests. They just want dinner from {feeder}.
+09-26 Wondering who's the most popular person in the lab tonight? It's {feeder}. Ask the ostracods.
+09-27 Tonight the ostracods dine with {feeder}. Antennae off the table, please.
+09-28 The ostracods have started a countdown to dinner. It ends when {feeder} arrives.
+09-29 The tanks are as clear as {feeder}'s mission tonight: feed the ostracods.
+09-30 Last day of September! The ostracods end the month well fed, thanks to {feeder}.
 10-01 Hello October! Spooky season begins. The scariest thing in the tanks is an empty stomach, and {feeder} is fixing it.
-10-02 The fish are getting into the Halloween spirit by dressing up as hungry fish. {feeder} is feeding them.
-10-03 The fish have no idea what month it is. They just know {feeder} is feeding them.
+10-02 The ostracods are getting into the Halloween spirit by dressing up as hungry ostracods. {feeder} is feeding them.
+10-03 The ostracods have no idea what month it is. They just know {feeder} is feeding them.
 10-04 Happy World Animal Day! Tonight {feeder} is taking care of the lab's animals. Thank you!
-10-05 The fish are practicing their spookiest faces for {feeder}. They mostly look hungry.
+10-05 The ostracods are practicing their spookiest faces for {feeder}. They mostly look hungry.
 10-06 The tanks would like to report a serious case of hunger. {feeder} has the treatment.
-10-07 Tomorrow is World Octopus Day. Tonight the fish get the spotlight, and dinner from {feeder}.
+10-07 Tomorrow is World Octopus Day. Tonight the ostracods get the spotlight, and dinner from {feeder}.
 10-08 Happy World Octopus Day! Eight arms would make feeding easier, but {feeder} will manage with two.
-10-09 The fish asked for a treat. {feeder} will decide whether they've earned it.
-10-10 10/10: the fish rate {feeder} a perfect 10 out of 10 for tonight's feeding.
-10-11 The ostracods glow, the pumpkins glow, and the fish glow with joy when {feeder} arrives.
-10-12 The fish have gone all day without snacks. Okay, they had some snacks. {feeder} is feeding them tonight.
+10-09 The ostracods asked for a treat. {feeder} will decide whether they've earned it.
+10-10 10/10: the ostracods rate {feeder} a perfect 10 out of 10 for tonight's feeding.
+10-11 The pumpkins glow, the ostracods glow, and they glow even brighter when {feeder} arrives.
+10-12 The ostracods have gone all day without snacks. Okay, they had some snacks. {feeder} is feeding them tonight.
 10-13 Tonight in the tanks: a dinner so good it's scary, by {feeder}.
-10-14 The fish would like {feeder} to know they've been very good this year.
-10-15 Halfway to Halloween, and the fish already have their costume: fed. Thanks, {feeder}.
-10-16 Happy World Food Day! The fish are celebrating with their own food, served by {feeder}.
-10-17 The fish are spooked. Not by ghosts: by the thought of {feeder} being late. Don't be late.
-10-18 Fish don't trick-or-treat. They just treat. {feeder} is handing them out tonight.
-10-19 The fish have a ghost story: once, dinner was late. {feeder} will make sure it stays a story.
-10-20 The fish would carve tiny pumpkins if they could. They can't, so {feeder} is just feeding them.
-10-21 A spooky reminder: the fish are always watching. Especially for {feeder}, who's feeding tonight.
-10-22 The tanks are haunted by hungry fish. {feeder} will put them to rest.
+10-14 The ostracods would like {feeder} to know they've been very good this year.
+10-15 Halfway to Halloween, and the ostracods already have their costume: fed. Thanks, {feeder}.
+10-16 Happy World Food Day! The ostracods are celebrating with their own food, served by {feeder}.
+10-17 The ostracods are spooked. Not by ghosts: by the thought of {feeder} being late. Don't be late.
+10-18 Ostracods don't trick-or-treat. They just treat. {feeder} is handing them out tonight.
+10-19 The ostracods have a ghost story: once, dinner was late. {feeder} will make sure it stays a story.
+10-20 The ostracods would carve tiny pumpkins if they could. They can't, so {feeder} is just feeding them.
+10-21 A spooky reminder: the ostracods are always watching. Especially for {feeder}, who's feeding tonight.
+10-22 The tanks are haunted by hungry ostracods. {feeder} will put them to rest.
 10-23 Happy Mole Day! 6.02 x 10^23 flakes would be too many, so {feeder} is going with the usual portion.
-10-24 The fish have picked their Halloween costume: tiny chefs. It's a tribute to {feeder}.
+10-24 The ostracods have picked their Halloween costume: tiny chefs. It's a tribute to {feeder}.
 10-25 Tonight's feeding is a scream, thanks to {feeder}.
-10-26 Fish don't fear the dark. They fear an empty tank. {feeder} is keeping things full tonight.
-10-27 The fish are thrilled, chilled, and hungry. {feeder} is feeding them.
-10-28 A boo-tiful night for feeding fish, {feeder}.
-10-29 The fish are ready for Halloween. Their costume: "fish that got fed by {feeder}."
-10-30 Halloween Eve! The fish want treats tonight. {feeder} will hand out the healthy kind.
-10-31 Happy Halloween! The ostracods glow in the dark all year round. {feeder} is handing out the fish's treats tonight.
-11-01 Hello November! The fish survived Halloween and are hungrier than ever. {feeder} is feeding tonight.
-11-02 The fish hope everyone had a sweet Halloween. Their sweet treat: dinner from {feeder}.
-11-03 Happy World Jellyfish Day! Jellies have no brains, but our fish are smart enough to love {feeder}.
-11-04 The fish are feeling grateful this month. Mostly for {feeder}, who's feeding tonight.
-11-05 Remember, remember, the fish in November. {feeder} is feeding them tonight.
+10-26 Ostracods don't fear the dark. They fear an empty tank. {feeder} is keeping things full tonight.
+10-27 The ostracods are thrilled, chilled, and hungry. {feeder} is feeding them.
+10-28 A boo-tiful night for feeding ostracods, {feeder}.
+10-29 The ostracods are ready for Halloween. Their costume: "ostracods that got fed by {feeder}."
+10-30 Halloween Eve! The ostracods want treats tonight. {feeder} will hand out the healthy kind.
+10-31 Happy Halloween! The ostracods glow in the dark all year round. {feeder} is handing out their treats tonight.
+11-01 Hello November! The ostracods survived Halloween and are hungrier than ever. {feeder} is feeding tonight.
+11-02 The ostracods hope everyone had a sweet Halloween. Their sweet treat: dinner from {feeder}.
+11-03 Happy World Jellyfish Day! Jellies have no brains, but our ostracods are smart enough to love {feeder}.
+11-04 The ostracods are feeling grateful this month. Mostly for {feeder}, who's feeding tonight.
+11-05 Remember, remember, the ostracods in November. {feeder} is feeding them tonight.
 11-06 Daylight is shrinking; appetites are not. {feeder} is on duty.
-11-07 Longer nights mean more glowing time for the ostracods and more waiting for the fish. {feeder} ends the wait tonight.
-11-08 The fish have been told that {feeder} is feeding. Excitement level: maximum.
-11-09 The fish want to know what's for dinner. {feeder} knows.
-11-10 Fish never ask what's for dinner. They just eat. {feeder}, serve away.
-11-11 11/11: make a wish! The fish wish for dinner, and {feeder} is granting it.
+11-07 Longer nights mean more glowing time for the ostracods, and more time to wait for dinner. {feeder} ends the wait tonight.
+11-08 The ostracods have been told that {feeder} is feeding. Excitement level: maximum.
+11-09 The ostracods want to know what's for dinner. {feeder} knows.
+11-10 Ostracods never ask what's for dinner. They just eat. {feeder}, serve away.
+11-11 11/11: make a wish! The ostracods wish for dinner, and {feeder} is granting it.
 11-12 The tanks are calm, the night is young, and {feeder} has the food.
-11-13 Happy World Kindness Day! Feeding hungry fish counts. Thank you, {feeder}.
-11-14 Somewhere in the tank, one fish is telling another that {feeder} is the best. They're right.
-11-15 Halfway through November, and the fish are already practicing their thankful faces for {feeder}.
-11-16 The fish are writing a thank-you card: "{feeder}, thanks for dinner." (They can't write.)
-11-17 Tonight the fish are dining in style, courtesy of {feeder}.
+11-13 Happy World Kindness Day! Feeding hungry ostracods counts. Thank you, {feeder}.
+11-14 Somewhere in the tank, one ostracod is telling another that {feeder} is the best. They're right.
+11-15 Halfway through November, and the ostracods are already practicing their thankful faces for {feeder}.
+11-16 The ostracods are writing a thank-you card: "{feeder}, thanks for dinner." (They can't write.)
+11-17 Tonight the ostracods are dining in style, courtesy of {feeder}.
 11-18 Cold outside, cozy in the tanks, and {feeder} is bringing dinner.
-11-19 The fish have heard about stuffing. They would like to be stuffed (with flakes). {feeder}, help.
-11-20 Gobble gobble? No: blub blub. {feeder} is feeding the fish tonight.
-11-21 The fish are grateful for clean water, good company, and {feeder}.
-11-22 The fish would like to remind everyone that they don't get leftovers. They get {feeder}.
-11-23 It's the season of thanks, and the fish are thankful for {feeder}, who's feeding tonight.
-11-24 Fish don't eat turkey. They eat whatever {feeder} brings, and they love it.
-11-25 The fish are counting their blessings. Blessing number one: {feeder} is feeding.
-11-26 Whatever is on your table this week, the fish are counting on {feeder} for theirs.
-11-27 Feeding the fish after a big holiday meal is just good karma. Thanks, {feeder}.
-11-28 The fish heard it's leftover season. They have no leftovers. {feeder} to the rescue.
-11-29 The fish would buy {feeder} a gift but have no money or hands. Dinner will do.
-11-30 Last day of November! The fish end the month with full bellies, thanks to {feeder}.
-12-01 Hello December! The fish's holiday wish list has one item: dinner. {feeder} is delivering.
-12-02 The nights are long, which the ostracods love. The fish love dinner. {feeder} is feeding tonight.
-12-03 The fish are making a list and checking it twice. {feeder} is on the nice list for feeding tonight.
+11-19 The ostracods have heard about stuffing. They would like to be stuffed (with flakes). {feeder}, help.
+11-20 Gobble gobble? No: blub blub. {feeder} is feeding the ostracods tonight.
+11-21 The ostracods are grateful for clean water, good company, and {feeder}.
+11-22 The ostracods would like to remind everyone that they don't get leftovers. They get {feeder}.
+11-23 It's the season of thanks, and the ostracods are thankful for {feeder}, who's feeding tonight.
+11-24 Ostracods don't eat turkey. They eat whatever {feeder} brings, and they love it.
+11-25 The ostracods are counting their blessings. Blessing number one: {feeder} is feeding.
+11-26 Whatever is on your table this week, the ostracods are counting on {feeder} for theirs.
+11-27 Feeding the ostracods after a big holiday meal is just good karma. Thanks, {feeder}.
+11-28 The ostracods heard it's leftover season. They have no leftovers. {feeder} to the rescue.
+11-29 The ostracods would buy {feeder} a gift but have no money or hands. Dinner will do.
+11-30 Last day of November! The ostracods end the month with full bellies, thanks to {feeder}.
+12-01 Hello December! The ostracods' holiday wish list has one item: dinner. {feeder} is delivering.
+12-02 The nights are long, which the ostracods love. They love dinner even more. {feeder} is feeding tonight.
+12-03 The ostracods are making a list and checking it twice. {feeder} is on the nice list for feeding tonight.
 12-04 The tanks are decked with... water. And {feeder} is bringing the feast.
-12-05 'Tis the season for giving, and {feeder} is giving the fish dinner.
-12-06 The fish have been extra good this year. Allegedly. {feeder} is feeding them.
-12-07 Tonight {feeder} keeps the tanks running. The fish are grateful.
-12-08 Fish don't need gifts. Just dinner, delivered by {feeder}.
-12-09 The fish are humming holiday tunes. It sounds a lot like the filter. {feeder} is feeding tonight.
+12-05 'Tis the season for giving, and {feeder} is giving the ostracods dinner.
+12-06 The ostracods have been extra good this year. Allegedly. {feeder} is feeding them.
+12-07 Tonight {feeder} keeps the tanks running. The ostracods are grateful.
+12-08 Ostracods don't need gifts. Just dinner, delivered by {feeder}.
+12-09 The ostracods are humming holiday tunes. It sounds a lot like the filter. {feeder} is feeding tonight.
 12-10 Holiday rush in the tanks: everyone wants dinner from {feeder}.
 12-11 It's cold outside, but the tanks are cozy, and {feeder} is bringing dinner.
 12-12 12/12: a dozen reasons to love {feeder}, and dinner is all of them.
-12-13 The fish have hung tiny stockings. They want flakes. {feeder} is filling them.
-12-14 Finals season for humans, feeding season for fish (it's always feeding season). {feeder} is on duty.
-12-15 The fish heard the lab gets quieter this time of year. They still need dinner. {feeder} is feeding.
-12-16 The fish don't know about holiday break. They know about {feeder}.
+12-13 The ostracods have hung tiny stockings. They want flakes. {feeder} is filling them.
+12-14 Finals season for humans, feeding season for ostracods (it's always feeding season). {feeder} is on duty.
+12-15 The ostracods heard the lab gets quieter this time of year. They still need dinner. {feeder} is feeding.
+12-16 The ostracods don't know about holiday break. They know about {feeder}.
 12-17 The tanks would like to wish {feeder} happy holidays, and also: dinner, please.
-12-18 The fish's favorite holiday tradition: being fed by {feeder}.
-12-19 The fish are dreaming of a wet Christmas. {feeder} is feeding them tonight.
+12-18 The ostracods' favorite holiday tradition: being fed by {feeder}.
+12-19 The ostracods are dreaming of a wet Christmas. {feeder} is feeding them tonight.
 12-20 The longest night is almost here: prime time for glowing ostracods. Dinner first, from {feeder}.
-12-21 It's the longest night of the year (give or take). The ostracods are thrilled. The fish want dinner from {feeder}.
-12-22 The fish are not on holiday break. Thank you, {feeder}, for not being on it either.
-12-23 The fish want to remind everyone that holiday travel is not an excuse. {feeder} is feeding tonight.
-12-24 It's Christmas Eve! The fish left out cookies for Santa (then ate them). {feeder} is feeding them tonight.
-12-25 Merry Christmas! The fish's best present is {feeder}, who's feeding them tonight. Thank you!
-12-26 Happy Boxing Day! The fish would like to return nothing. {feeder} is feeding them.
-12-27 Post-holiday tip: the fish never get tired of the same meal. {feeder} is serving it tonight.
-12-28 The fish are making New Year's resolutions. Resolution #1: eat whatever {feeder} brings.
+12-21 It's the longest night of the year (give or take). The ostracods are thrilled, and they want dinner from {feeder}.
+12-22 The ostracods are not on holiday break. Thank you, {feeder}, for not being on it either.
+12-23 The ostracods want to remind everyone that holiday travel is not an excuse. {feeder} is feeding tonight.
+12-24 It's Christmas Eve! The ostracods left out cookies for Santa (then ate them). {feeder} is feeding them tonight.
+12-25 Merry Christmas! The ostracods' best present is {feeder}, who's feeding them tonight. Thank you!
+12-26 Happy Boxing Day! The ostracods would like to return nothing. {feeder} is feeding them.
+12-27 Post-holiday tip: the ostracods never get tired of the same meal. {feeder} is serving it tonight.
+12-28 The ostracods are making New Year's resolutions. Resolution #1: eat whatever {feeder} brings.
 12-29 The tanks thank everyone for a great year of feeding. Tonight's honor goes to {feeder}.
-12-30 Last feeding before New Year's Eve! {feeder} is sending the fish toward the year's grand finale.
-12-31 Happy New Year's Eve! The fish are ringing in the new year with one more dinner from {feeder}.
+12-30 Last feeding before New Year's Eve! {feeder} is sending the ostracods toward the year's grand finale.
+12-31 Happy New Year's Eve! The ostracods are ringing in the new year with one more dinner from {feeder}.
