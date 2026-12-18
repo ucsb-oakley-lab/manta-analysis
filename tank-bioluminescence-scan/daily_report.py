@@ -46,6 +46,7 @@ sys.path.insert(0, str(ANALYSIS_DIR))
 from blob_timeline import plot_night_timeline, timestamped_detections  # noqa: E402
 from nightly_bioluminescence import default_nas_output_dir, nas_mountpoint  # noqa: E402
 from pulse_detail import suggested_artifact_entry  # noqa: E402
+from sand_line import NEAR_SURFACE_PX, ZONES, line_y_at, zone_for_height  # noqa: E402
 from recording_watch import recording_summary  # noqa: E402
 
 VIDEO_SUFFIXES = {".mp4", ".avi", ".mov", ".mkv", ".mts", ".wmv", ".m4v", ".ts"}
@@ -97,14 +98,76 @@ def hotspot_lines(spot: pd.Series) -> list[str]:
     ]
 
 
+# Names shown in the report; the classifier's own names are unchanged for now.
+REPORT_CLASS_NAMES = {"bottom_bioluminescence": "bioluminescence"}
+# Bioluminescence events are split by pulse_kind from pulse_detail.py.
+PULSE_KIND_ROWS = (("pulse", "  pulses"), ("steady_glow", "  steady glows"), ("no_pulse", "  no clear pulse"))
+
+
 def night_counts(output_dir: Path, night: str) -> str:
+    """A table of the night's detections by classification and place, the same size however busy the night.
+
+    A flash is sampled in many frames, and classify_bioluminescence groups the frames
+    of one flash into an event (event_id), so events are counted, each under the
+    classification most of its frames have. Duration is an event's span from its
+    first to its last sampled frame, so a flash seen in one frame counts as 0 s.
+    Each event is placed on the sand, near the surface or in the water from the
+    middle of its boxes and that night's sand line (sand_line.py), as in the
+    notebook's sand-versus-water cells. Bioluminescence events are also split by
+    pulse kind (pulse_detail.py: a pulse, a steady glow, or no clear pulse in the
+    brightness trace). Frames with no event (reflection suspects are not grouped)
+    are counted as frames only.
+    """
     classified = output_dir / f"{night}_hits_classified.csv"
     if not classified.exists():
         return "No classified detections file for this night."
-    counts = pd.read_csv(classified, usecols=["classification"])["classification"].value_counts()
-    candidates = sum(int(counts.get(name, 0)) for name in CANDIDATE_CLASSES)
-    parts = ", ".join(f"{name} {int(counts.get(name, 0))}" for name in CANDIDATE_CLASSES)
-    return f"{candidates} candidate detections ({parts}) out of {int(counts.sum())} classified."
+    df = pd.read_csv(classified, usecols=["classification", "event_id", "event_first_sec", "event_last_sec",
+                                          "pulse_kind", "bbox_x", "bbox_y", "bbox_width", "bbox_height"],
+                     dtype={"event_id": str})
+    if df.empty:
+        return "No detections."
+    df["center_x"] = df["bbox_x"] + df["bbox_width"] / 2
+    df["center_y"] = df["bbox_y"] + df["bbox_height"] / 2
+    events = df.dropna(subset=["event_id"]).groupby("event_id").agg(
+        classification=("classification", lambda s: s.mode().iloc[0]),
+        kind=("pulse_kind", lambda s: s.mode().iloc[0] if s.notna().any() else "no_pulse"),
+        frames=("classification", "size"),
+        first=("event_first_sec", "min"),
+        last=("event_last_sec", "max"),
+        x=("center_x", "median"),
+        y=("center_y", "median"),
+    )
+    events["duration"] = events["last"] - events["first"]
+    line_path = output_dir / "sand_line" / f"{night}_sand_line.csv"
+    if line_path.exists():
+        height = line_y_at(pd.read_csv(line_path), events["x"]) - events["y"].to_numpy(float)
+        events["zone"] = zone_for_height(height)
+    else:
+        events["zone"] = ""
+
+    frames = df["classification"].value_counts()
+    classes = [*CANDIDATE_CLASSES, *sorted(set(frames.index) - set(CANDIDATE_CLASSES))]
+    def row(label: str, group: pd.DataFrame, frame_count: int) -> str:
+        if group.empty:
+            return f"{label:<22}{'–':>7}{frame_count:>8}{'–':>6}{'–':>6}{'–':>7}  –"
+        zones = group["zone"].value_counts()
+        places = "".join(f"{int(zones.get(zone, 0)) if line_path.exists() else '–':>{width}}"
+                         for zone, width in zip(ZONES, (6, 6, 7)))
+        stats = f"{group['duration'].min():.1f} / {group['duration'].mean():.1f} / {group['duration'].max():.1f}"
+        return f"{label:<22}{len(group):>7}{frame_count:>8}{places}  {stats}"
+
+    rows = [f"{'classification':<22}{'events':>7}{'frames':>8}{'sand':>6}{'near':>6}{'water':>7}"
+            "  duration s (min / mean / max)"]
+    for name in classes:
+        group = events[events["classification"].eq(name)]
+        rows.append(row(REPORT_CLASS_NAMES.get(name, name), group, int(frames.get(name, 0))))
+        if name == "bottom_bioluminescence":
+            for kind, label in PULSE_KIND_ROWS:
+                part = group[group["kind"].eq(kind)]
+                rows.append(row(label, part, int(part["frames"].sum())))
+    note = ("near = up to "
+            f"{NEAR_SURFACE_PX} px above the sand line" if line_path.exists() else "no sand line for this night")
+    return f"Detections by classification ({note}):\n```" + "\n".join(rows) + "```"
 
 
 def build_report(night: str, run_status: int | None, log_path: Path | None, work_dir: Path) -> Report:
