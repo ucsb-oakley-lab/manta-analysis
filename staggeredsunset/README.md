@@ -14,7 +14,32 @@ staggeredsunset/
     deploy_to_feather.py   upload + verify files over USB serial
   logger/
     light_logger.py        Windows logger: serial -> timestamped CSV + live terminal view
+    live_plot.py           live plot from the logger's CSVs
+  analysis/
+    led_manual_steps.py    LED calibration, you set each power %: prompts, records, summarizes
+    led_stepdown.py        LED calibration from a logged ramp that holds each level >= 10 s
 ```
+
+## LED power vs brightness calibration
+
+Both scripts produce a summary CSV (one row per sensor × power level: median/mean
+brightness, CV, brightness relative to the highest level, lux, settings used) and a figure
+of power % against brightness on linear and log axes. Brightness is
+`full / (gain_x × integration_ms / 100)`.
+
+- **Manual** (any controller where you can set a fixed %), talking to the Feather directly.
+  Don't run the logger on the same port at the same time.
+  `python staggeredsunset/analysis/led_manual_steps.py --port COM3 --sensors L1`
+  For each level (default 100, 90 … 10, 8, 6, 4, 2, 0): set the LED and press Enter.
+  It waits 5 s for things to settle, then records 20 s. After each level it warns about
+  saturation, errors, unstable light (CV > 5%), or a level that isn't dimmer than the
+  previous one, and offers a redo. Redone attempts stay in the raw file with their own
+  `attempt` number; only accepted ones go into the summary.
+- **Logged ramp**, for a controller that holds each level for at least about 10 s:
+  record with `light_logger.py`, then
+  `python staggeredsunset/analysis/led_stepdown.py --session <session folder>`.
+  It finds the plateaus and labels them in order. If the count doesn't match the
+  expected levels, it stops and lists what it found instead of guessing.
 
 Tests: `tests/test_staggeredsunset_lightlogic.py`, `tests/test_staggeredsunset_logger.py`.
 
